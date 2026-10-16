@@ -1071,7 +1071,7 @@ enum
 enum
 {
     FLD_RF_ASYM_PHY_EN = BIT(0),
-    FLD_RF_ASYM_PHY_NOR_ESB_EN = BIT(1),
+    FLD_RF_ASYM_PHY_NOR_TPLL_EN = BIT(1),
 };
 
 #define reg_rf_asym_phy1 REG_ADDR8(REG_BASEBAND_BASE_ADDR + 0x161)

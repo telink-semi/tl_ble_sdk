@@ -1,7 +1,7 @@
 /********************************************************************************************************
- * @file    emi_internal.h
+ * @file    emi_cert.h
  *
- * @brief   This is the header file for TL721X
+ * @brief   This is the header file for tl322x
  *
  * @author  Driver Group
  * @date    2024
@@ -21,8 +21,8 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
-#ifndef EMI_INTERNAL_H_
-#define EMI_INTERNAL_H_
+#ifndef EMI_CERT_H_
+#define EMI_CERT_H_
 
 #include "lib/include/rf/rf_common.h"
 
@@ -64,6 +64,7 @@ void rf_emi_rx_loop_v1(void);
  */
 unsigned int rf_emi_get_rxpkt_cnt_v1(void);
 
+
 /**
  * @brief    This function serves to get the RSSI of packets received
  * @return   the RSSI of packets received
@@ -95,9 +96,14 @@ void rf_emi_tx_burst_loop_v1(void);
 void rf_emi_tx_burst_setup_v1(void);
 
 /**
- * @brief        This function is used in RF current test configurations where only RF modules work
+ * @brief This function is used in RF current test configurations where only RF modules work
  * @param[in]    none.
- * @return       none.
+ * @return        none.
+ * @note  The complete test conditions for TX/RX current:
+ *        (1) turn off the clock and power of the modules irrelevant to RF;
+ *        (2) hold the modules irrelevant to RF;
+ *        (3) disable PLL clock and RC_24M to make the Pad_24M is the only clock source for cclk;
+ *        (4) stall the MCU.
  */
 _attribute_ram_code_sec_noinline_ void rf_current_test_cfg(void);
 

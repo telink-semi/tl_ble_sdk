@@ -325,8 +325,12 @@ void blc_app_loadCustomizedParameters_normal(void)
 #endif
 #if (MCU_CORE_TYPE == MCU_CORE_TL322X)
     /******get sar adc calibration value from EFUSE********/
-    extern drv_api_status_e efuse_calib_sar_adc_vref(void);
-    efuse_calib_sar_adc_vref();
+    extern drv_api_status_e efuse_calib_sar0_gpio_vref(void);
+    extern drv_api_status_e efuse_calib_sar0_vbat_vref(void);
+    extern drv_api_status_e efuse_calib_sar1_gpio_vref(void);
+    efuse_calib_sar0_gpio_vref();
+    efuse_calib_sar0_vbat_vref();
+    efuse_calib_sar1_gpio_vref();
     /******get sd_adc calibration value from EFUSE********/
     extern drv_api_status_e efuse_calib_sd_adc_vref(void);
     efuse_calib_sd_adc_vref();

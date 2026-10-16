@@ -33,7 +33,7 @@
 #include "flash_mid1560c8.h" // GD25LE16E
 #include "flash_mid1151cd.h" // TH25D10UB(untest) 4-line read is not supported
 #include "flash_mid1271cd.h" // TH25D20UB(untest) 4-line read is not supported
-#include "flash_mid124585.h" // P25D24U
+#include "flash_mid124585.h" // P25D24U(untest) 4-line read is not supported
 
 /**
  * @brief       This function reads the status of flash.

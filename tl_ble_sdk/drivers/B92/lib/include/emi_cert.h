@@ -1,12 +1,12 @@
 /********************************************************************************************************
- * @file    emi_internal.h
+ * @file    emi_cert.h
  *
- * @brief   This is the header file for tl322x
+ * @brief   This is the header file for B92
  *
  * @author  Driver Group
- * @date    2024
+ * @date    2020
  *
- * @par     Copyright (c) 2024, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
+ * @par     Copyright (c) 2020, Telink Semiconductor (Shanghai) Co., Ltd. ("TELINK")
  *
  *          Licensed under the Apache License, Version 2.0 (the "License");
  *          you may not use this file except in compliance with the License.
@@ -21,15 +21,15 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
-#ifndef EMI_INTERNAL_H_
-#define EMI_INTERNAL_H_
+#ifndef EMI_CERT_H_
+#define EMI_CERT_H_
 
-#include "lib/include/rf/rf_common.h"
+#include "lib/include/rf.h"
 
 #define EMI_ACCESS_CODE_V1 0x29417671
 
 /**
- *  @brief  Define emi_cfg_param_t struct.
+ *  @brief  Define emi_tx_burst_cfg_t struct.
  */
 typedef struct
 {
@@ -64,7 +64,6 @@ void rf_emi_rx_loop_v1(void);
  */
 unsigned int rf_emi_get_rxpkt_cnt_v1(void);
 
-
 /**
  * @brief    This function serves to get the RSSI of packets received
  * @return   the RSSI of packets received
@@ -83,7 +82,7 @@ unsigned int emi_get_pkt_time(unsigned char payload_len, rf_mode_e rf_mode);
  * @brief      This function serves to send packets in the burst mode
  * @param[in]  none
  * @return     none
- * @note The V1 version can modify RF related configurations through the emi_cfg_param_t structure
+ * @note The V1 version can modify RF related configurations through the emi_tx_burst_cfg_t structure
  */
 void rf_emi_tx_burst_loop_v1(void);
 
@@ -91,20 +90,8 @@ void rf_emi_tx_burst_loop_v1(void);
  * @brief      This function serves to set the burst mode
  * @param[in]  none
  * @return     none
- * @note The V1 version can modify RF related configurations through the emi_cfg_param_t structure
+ * @note The V1 version can modify RF related configurations through the emi_tx_burst_cfg_t structure
  */
 void rf_emi_tx_burst_setup_v1(void);
-
-/**
- * @brief This function is used in RF current test configurations where only RF modules work
- * @param[in]    none.
- * @return        none.
- * @note  The complete test conditions for TX/RX current:
- *        (1) turn off the clock and power of the modules irrelevant to RF;
- *        (2) hold the modules irrelevant to RF;
- *        (3) disable PLL clock and RC_24M to make the Pad_24M is the only clock source for cclk;
- *        (4) stall the MCU.
- */
-_attribute_ram_code_sec_noinline_ void rf_current_test_cfg(void);
 
 #endif

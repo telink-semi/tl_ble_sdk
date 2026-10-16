@@ -284,51 +284,43 @@ typedef enum
 typedef enum
 {
     /*VBAT*/
-    RF_POWER_P10p00dBm = 22, /**<  10.0 dbm */
-    RF_POWER_P9p69dBm  = 20, /**<   9.7 dbm */
-    RF_POWER_P9p43dBm  = 19, /**<   9.4 dbm */
-    RF_POWER_P9p12dBm  = 18, /**<   9.1 dbm */
-    RF_POWER_P8p79dBm  = 17, /**<   8.8 dbm */
-    RF_POWER_P8p40dBm  = 16, /**<   8.4 dbm */
-    RF_POWER_P7p91dBm  = 15, /**<   7.9 dbm */
-    RF_POWER_P7p42dBm  = 14, /**<   7.4 dbm */
-    RF_POWER_P6p88dBm  = 13, /**<   6.9 dbm */
-    RF_POWER_P6p26dBm  = 12, /**<   6.3 dbm */
-    RF_POWER_P5p59dBm  = 11, /**<   5.6 dbm */
-    RF_POWER_P4p83dBm  = 10, /**<   4.8 dbm */
+    RF_POWER_P10p00dBm = 21, /**<   10.0 dbm */
+    RF_POWER_P9p30dBm  = 20, /**<    9.3 dbm */
+    RF_POWER_P9p00dBm  = 19, /**<    9.0 dbm */
+    RF_POWER_P8p80dBm  = 18, /**<    8.8 dbm */
+    RF_POWER_P8p50dBm  = 17, /**<    8.5 dbm */
+    RF_POWER_P8p00dBm  = 16, /**<    8.0 dbm */
+    RF_POWER_P7p50dBm  = 15, /**<    7.5 dbm */
+    RF_POWER_P7p00dBm  = 14,  /**<   7.0 dbm */
+    RF_POWER_P6p50dBm  = 13,  /**<   6.5 dbm */
 
     /*VANT*/
-    RF_POWER_P4p50dBm  = BIT(7) | 56,  /**<    4.5 dbm */
-    RF_POWER_P4p00dBm  = BIT(7) | 49,  /**<    4.0 dbm */
-    RF_POWER_P3p50dBm  = BIT(7) | 43,  /**<    3.5 dbm */
-    RF_POWER_P3p00dBm  = BIT(7) | 39,  /**<    3.0 dbm */
-    RF_POWER_P2p50dBm  = BIT(7) | 35,  /**<    2.5 dbm */
-    RF_POWER_P2p00dBm  = BIT(7) | 32,  /**<    2.0 dbm */
-    RF_POWER_P1p50dBm  = BIT(7) | 30,  /**<    1.5 dbm */
-    RF_POWER_P1p00dBm  = BIT(7) | 28,  /**<    1.0 dbm */
-    RF_POWER_P0p50dBm  = BIT(7) | 26,  /**<    0.5 dbm */
-    RF_POWER_P0p00dBm  = BIT(7) | 24,  /**<    0.0 dbm */
-    RF_POWER_N0p50dBm  = BIT(7) | 22,  /**<   -0.5 dbm */
-    RF_POWER_N1p00dBm  = BIT(7) | 20,  /**<  -1.00 dbm */
-    RF_POWER_N1p50dBm  = BIT(7) | 19,  /**<  -1.50 dbm */
-    RF_POWER_N2p00dBm  = BIT(7) | 18,  /**<  -2.00 dbm */
-    RF_POWER_N2p50dBm  = BIT(7) | 17,  /**<  -2.50 dbm */
-    RF_POWER_N3p00dBm  = BIT(7) | 16,  /**<  -3.00 dbm */
-    RF_POWER_N3p50dBm  = BIT(7) | 15,  /**<  -3.50 dbm */
-    RF_POWER_N4p00dBm  = BIT(7) | 14,  /**<  -4.00 dbm */
-    RF_POWER_N4p50dBm  = BIT(7) | 13,  /**<  -4.50 dbm */
-    RF_POWER_N5p00dBm  = BIT(7) | 12,  /**<  -5.00 dbm */
-    RF_POWER_N5p50dBm  = BIT(7) | 11,  /**<  -5.50 dbm */
-    RF_POWER_N6p50dBm  = BIT(7) | 10,  /**<  -6.50 dbm */
-    RF_POWER_N7p50dBm  = BIT(7) | 9,   /**<  -7.50 dbm */
-    RF_POWER_N8p50dBm  = BIT(7) | 8,   /**<  -8.50 dbm */
-    RF_POWER_N9p50dBm  = BIT(7) | 7,   /**<  -9.50 dbm */
-    RF_POWER_N10p90dBm = BIT(7) | 6,  /**<  -10.90 dbm */
-    RF_POWER_N12p30dBm = BIT(7) | 5,  /**<  -12.30 dbm */
-    RF_POWER_N14p20dBm = BIT(7) | 4,  /**<  -14.20 dbm */
-    RF_POWER_N16p50dBm = BIT(7) | 3,  /**<  -16.50 dbm */
-    RF_POWER_N20p00dBm = BIT(7) | 2,  /**<  -20.00 dbm */
-    RF_POWER_N25p30dBm = BIT(7) | 1,  /**<  -25.30 dbm */
+    RF_POWER_P6p00dBm  = BIT(7) | 38,  /**<   6.0 dbm */
+    RF_POWER_P5p50dBm  = BIT(7) | 33,  /**<   5.5 dbm */
+    RF_POWER_P5p00dBm  = BIT(7) | 29,  /**<   5.0 dbm */
+    RF_POWER_P4p50dBm  = BIT(7) | 26,  /**<   4.5 dbm */
+    RF_POWER_P4p00dBm  = BIT(7) | 24,  /**<   4.0 dbm */
+    RF_POWER_P3p50dBm  = BIT(7) | 22,  /**<   3.5 dbm */
+    RF_POWER_P3p00dBm  = BIT(7) | 20,  /**<   3.0 dbm */
+    RF_POWER_P2p80dBm  = BIT(7) | 19,  /**<   2.8 dbm */
+    RF_POWER_P2p50dBm  = BIT(7) | 18,  /**<   2.5 dbm */
+    RF_POWER_P2p00dBm  = BIT(7) | 17,  /**<   2.0 dbm */
+    RF_POWER_P1p50dBm  = BIT(7) | 16,  /**<   1.5 dbm */
+    RF_POWER_P1p00dBm  = BIT(7) | 15,  /**<   1.0 dbm */
+    RF_POWER_P0p50dBm  = BIT(7) | 14,  /**<   0.5 dbm */
+    RF_POWER_P0p00dBm  = BIT(7) | 13,  /**<   0.0 dbm */
+    RF_POWER_N0p50dBm  = BIT(7) | 12,  /**<  -0.5 dbm */
+    RF_POWER_N1p00dBm  = BIT(7) | 11,  /**<  -1.0 dbm */
+    RF_POWER_N2p00dBm  = BIT(7) | 10,  /**<  -2.0 dbm */
+    RF_POWER_N2p50dBm  = BIT(7) | 9,  /**<   -2.5 dbm */
+    RF_POWER_N3p50dBm  = BIT(7) | 8,  /**<   -3.5 dbm */
+    RF_POWER_N4p50dBm  = BIT(7) | 7,  /**<   -4.5 dbm */
+    RF_POWER_N6p00dBm  = BIT(7) | 6,  /**<   -6.0 dbm */
+    RF_POWER_N7p50dBm  = BIT(7) | 5,  /**<   -7.5 dbm */
+    RF_POWER_N9p00dBm  = BIT(7) | 4,  /**<   -9.0 dbm */
+    RF_POWER_N11p50dBm = BIT(7) | 3,  /**<  -11.5 dbm */
+    RF_POWER_N15p00dBm = BIT(7) | 2,  /**<  -15.0 dbm */
+    RF_POWER_N20p50dBm = BIT(7) | 1,  /**<  -20.5 dbm */
 
 } rf_power_level_e;
 
@@ -341,51 +333,43 @@ typedef enum
 typedef enum
 {
     /*VBAT*/
-    RF_POWER_INDEX_P10p00dBm, /**<  10.0 dbm */
-    RF_POWER_INDEX_P9p69dBm,  /**<   9.7 dbm */
-    RF_POWER_INDEX_P9p43dBm,  /**<   9.4 dbm */
-    RF_POWER_INDEX_P9p12dBm,  /**<   9.1 dbm */
-    RF_POWER_INDEX_P8p79dBm,  /**<   8.8 dbm */
-    RF_POWER_INDEX_P8p40dBm,  /**<   8.4 dbm */
-    RF_POWER_INDEX_P7p91dBm,  /**<   7.9 dbm */
-    RF_POWER_INDEX_P7p42dBm,  /**<   7.4 dbm */
-    RF_POWER_INDEX_P6p88dBm,  /**<   6.9 dbm */
-    RF_POWER_INDEX_P6p26dBm,  /**<   6.3 dbm */
-    RF_POWER_INDEX_P5p59dBm,  /**<   5.6 dbm */
-    RF_POWER_INDEX_P4p83dBm,  /**<   4.8 dbm */
+    RF_POWER_INDEX_P10p00dBm, /**<   10.0 dbm */
+    RF_POWER_INDEX_P9p30dBm, /**<    9.3 dbm */
+    RF_POWER_INDEX_P9p00dBm, /**<    9.0 dbm */
+    RF_POWER_INDEX_P8p80dBm, /**<    8.8 dbm */
+    RF_POWER_INDEX_P8p50dBm, /**<    8.5 dbm */
+    RF_POWER_INDEX_P8p00dBm, /**<    8.0 dbm */
+    RF_POWER_INDEX_P7p50dBm, /**<    7.5 dbm */
+    RF_POWER_INDEX_P7p00dBm,  /**<   7.0 dbm */
+    RF_POWER_INDEX_P6p50dBm,  /**<   6.5 dbm */
 
     /*VANT*/
-    RF_POWER_INDEX_P4p50dBm,  /**<    4.5 dbm */
-    RF_POWER_INDEX_P4p00dBm,  /**<    4.0 dbm */
-    RF_POWER_INDEX_P3p50dBm,  /**<    3.5 dbm */
-    RF_POWER_INDEX_P3p00dBm,  /**<    3.0 dbm */
-    RF_POWER_INDEX_P2p50dBm,  /**<    2.5 dbm */
-    RF_POWER_INDEX_P2p00dBm,  /**<    2.0 dbm */
-    RF_POWER_INDEX_P1p50dBm,  /**<    1.5 dbm */
-    RF_POWER_INDEX_P1p00dBm,  /**<    1.0 dbm */
-    RF_POWER_INDEX_P0p50dBm,  /**<    0.5 dbm */
-    RF_POWER_INDEX_P0p00dBm,  /**<    0.0 dbm */
-    RF_POWER_INDEX_N0p50dBm,  /**<   -0.5 dbm */
-    RF_POWER_INDEX_N1p00dBm,  /**<  -1.00 dbm */
-    RF_POWER_INDEX_N1p50dBm,  /**<  -1.50 dbm */
-    RF_POWER_INDEX_N2p00dBm,  /**<  -2.00 dbm */
-    RF_POWER_INDEX_N2p50dBm,  /**<  -2.50 dbm */
-    RF_POWER_INDEX_N3p00dBm,  /**<  -3.00 dbm */
-    RF_POWER_INDEX_N3p50dBm,  /**<  -3.50 dbm */
-    RF_POWER_INDEX_N4p00dBm,  /**<  -4.00 dbm */
-    RF_POWER_INDEX_N4p50dBm,  /**<  -4.50 dbm */
-    RF_POWER_INDEX_N5p00dBm,  /**<  -5.00 dbm */
-    RF_POWER_INDEX_N5p50dBm,  /**<  -5.50 dbm */
-    RF_POWER_INDEX_N6p50dBm,  /**<  -6.50 dbm */
-    RF_POWER_INDEX_N7p50dBm,  /**<  -7.50 dbm */
-    RF_POWER_INDEX_N8p50dBm,  /**<  -8.50 dbm */
-    RF_POWER_INDEX_N9p50dBm,  /**<  -9.50 dbm */
-    RF_POWER_INDEX_N10p90dBm, /**<  -10.90 dbm */
-    RF_POWER_INDEX_N12p30dBm, /**<  -12.30 dbm */
-    RF_POWER_INDEX_N14p20dBm, /**<  -14.20 dbm */
-    RF_POWER_INDEX_N16p50dBm, /**<  -16.50 dbm */
-    RF_POWER_INDEX_N20p00dBm, /**<  -20.00 dbm */
-    RF_POWER_INDEX_N25p30dBm, /**<  -25.30 dbm */
+    RF_POWER_INDEX_P6p00dBm,  /**<   6.0 dbm */
+    RF_POWER_INDEX_P5p50dBm,  /**<   5.5 dbm */
+    RF_POWER_INDEX_P5p00dBm,  /**<   5.0 dbm */
+    RF_POWER_INDEX_P4p50dBm,  /**<   4.5 dbm */
+    RF_POWER_INDEX_P4p00dBm,  /**<   4.0 dbm */
+    RF_POWER_INDEX_P3p50dBm,  /**<   3.5 dbm */
+    RF_POWER_INDEX_P3p00dBm,  /**<   3.0 dbm */
+    RF_POWER_INDEX_P2p80dBm,  /**<   2.8 dbm */
+    RF_POWER_INDEX_P2p50dBm,  /**<   2.5 dbm */
+    RF_POWER_INDEX_P2p00dBm,  /**<   2.0 dbm */
+    RF_POWER_INDEX_P1p50dBm,  /**<   1.5 dbm */
+    RF_POWER_INDEX_P1p00dBm,  /**<   1.0 dbm */
+    RF_POWER_INDEX_P0p50dBm,  /**<   0.5 dbm */
+    RF_POWER_INDEX_P0p00dBm,  /**<   0.0 dbm */
+    RF_POWER_INDEX_N0p50dBm,  /**<  -0.5 dbm */
+    RF_POWER_INDEX_N1p00dBm,  /**<  -1.0 dbm */
+    RF_POWER_INDEX_N2p00dBm,  /**<  -2.0 dbm */
+    RF_POWER_INDEX_N2p50dBm,  /**<   -2.5 dbm */
+    RF_POWER_INDEX_N3p50dBm,  /**<   -3.5 dbm */
+    RF_POWER_INDEX_N4p50dBm,  /**<   -4.5 dbm */
+    RF_POWER_INDEX_N6p00dBm,  /**<   -6.0 dbm */
+    RF_POWER_INDEX_N7p50dBm,  /**<   -7.5 dbm */
+    RF_POWER_INDEX_N9p00dBm,  /**<   -9.0 dbm */
+    RF_POWER_INDEX_N11p50dBm, /**<  -11.5 dbm */
+    RF_POWER_INDEX_N15p00dBm, /**<  -15.0 dbm */
+    RF_POWER_INDEX_N20p50dBm, /**<  -20.5 dbm */
 
 } rf_power_level_index_e;
 
@@ -493,7 +477,7 @@ extern rf_crc_config_t        rf_crc_config[3];
  * @return      -#0:idle
  *              -#1:rx_busy
  */
-static inline unsigned char rf_receiving_flag(void)
+static _always_inline unsigned char rf_receiving_flag(void)
 {
     //if the value of [2:0] of the reg_0x170040 isn't 0 , it means that the RF is in the receiving packet phase.(confirmed by junwen).
     return ((read_reg8(0x170040) & 0x07) > 1);
@@ -504,7 +488,7 @@ static inline unsigned char rf_receiving_flag(void)
  * @param[in]   mask    - Options that need to be enabled.
  * @return      Yes: 1, NO: 0.
  */
-static inline void rf_set_irq_mask(rf_irq_e mask)
+static _always_inline void rf_set_irq_mask(rf_irq_e mask)
 {
     BM_SET(reg_rf_irq_mask, mask);
     BM_SET(reg_rf_ll_irq_mask_h, (mask & 0xff0000) >> 16);
@@ -516,7 +500,7 @@ static inline void rf_set_irq_mask(rf_irq_e mask)
  * @param[in]   mask    - RX/TX irq value.
  * @return      none.
  */
-static inline void rf_clr_irq_mask(rf_irq_e mask)
+static _always_inline void rf_clr_irq_mask(rf_irq_e mask)
 {
     BM_CLR(reg_rf_irq_mask, mask);
     BM_CLR(reg_rf_ll_irq_mask_h, (mask & 0xff0000) >> 16);
@@ -529,7 +513,7 @@ static inline void rf_clr_irq_mask(rf_irq_e mask)
  * @retval      non-zero      -  the interrupt occurred.
  * @retval      zero  -  the interrupt did not occur.
  */
-static inline unsigned int rf_get_irq_status(rf_irq_e status)
+static _always_inline unsigned int rf_get_irq_status(rf_irq_e status)
 {
     return ((unsigned int)(BM_IS_SET(reg_rf_irq_status, status) | BM_IS_SET((reg_rf_irq_status_h << 16), status) | BM_IS_SET((reg_rf_irq_status_h1 << 24), status)));
 }
@@ -542,7 +526,7 @@ static inline unsigned int rf_get_irq_status(rf_irq_e status)
  *          manually clear this flag bit so as to avoid misjudgment.
  *@return   none.
  */
-static inline void rf_clr_irq_status(rf_irq_e status)
+static _always_inline void rf_clr_irq_status(rf_irq_e status)
 {
     reg_rf_irq_status    = status;
     reg_rf_irq_status_h  = (status & 0xff0000) >> 16;
@@ -554,7 +538,7 @@ static inline void rf_clr_irq_status(rf_irq_e status)
  * @param[in]   acc   - the value of access code.
  * @return      none.
  */
-static inline void rf_access_code_comm(unsigned int acc)
+static _always_inline void rf_access_code_comm(unsigned int acc)
 {
     reg_rf_access_code = acc;
     reg_rf_access_4 = (reg_rf_access_3 & 0x01) ? 0x55 : 0xaa;
@@ -573,7 +557,7 @@ static inline void rf_access_code_comm(unsigned int acc)
  *                        all access_code channels (0~7) are enabled.
  * @return      none
  */
-static inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
+static _always_inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
 {
     reg_rf_modem_rx_ctrl_1 = pipe; //rx_access_code_chn_en
 }
@@ -585,7 +569,7 @@ static inline void rf_rx_acc_code_pipe_en(rf_channel_e pipe)
  *                        If "enable" is set as 0x7 (i.e. 0111),the access_code channel (7) is enabled.
  * @return      none
  */
-static inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
+static _always_inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
 {
     write_reg8(0x170215, ((read_reg8(0x170215) & 0xf8) | pipe) | BIT(4)); //Tx_Channel_man[2:0]
 }
@@ -594,7 +578,7 @@ static inline void rf_tx_acc_code_pipe_en(unsigned char pipe)
  * @brief     This function serves to reset RF Tx/Rx mode.
  * @return    none.
  */
-static inline void rf_set_tx_rx_off(void)
+static _always_inline void rf_set_tx_rx_off(void)
 {
     write_reg8(0x80170216, 0x29);
     write_reg8(0x80170028, 0x80); // rx disable
@@ -608,7 +592,7 @@ static inline void rf_set_tx_rx_off(void)
  *           that rx is not in the process of receiving packets.Otherwise, an error may be caused.To determine
  *           whether the packet is being received, you can use the function rf_receiving_flag.
  */
-static inline void rf_set_tx_rx_off_auto_mode(void)
+static _always_inline void rf_set_tx_rx_off_auto_mode(void)
 {
     reg_rf_ll_cmd = FLD_RF_R_CMD_TRIG;
 }
@@ -618,7 +602,7 @@ static inline void rf_set_tx_rx_off_auto_mode(void)
  * @param[in]   fifo_byte_size - The length of one dma fifo,the range is 1~0xffff(the corresponding number of fifo bytes is fifo_byte_size).
  * @return      none
  */
-static inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
+static _always_inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
 {
     reg_rf_bb_rx_size   = fifo_byte_size & 0xff;
     reg_rf_bb_rx_size_h = fifo_byte_size >> 8;
@@ -630,7 +614,7 @@ static inline void rf_set_rx_dma_fifo_size(unsigned short fifo_byte_size)
  *                           The number of FIFOs enabled is the value of wptr_mask plus 1.(0x01,0x02,0x04,0x08,0x10,0x20)
  * @return      none
  */
-static inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
+static _always_inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
 {
     reg_rf_rx_wptr_mask = fifo_num;
 }
@@ -644,7 +628,7 @@ static inline void rf_set_rx_dma_fifo_num(unsigned char fifo_num)
  * @return      none
  * @note        rx_addr:must be aligned by word (4 bytes), otherwise the program will enter an exception.
  */
-static inline void rf_set_rx_buffer(unsigned char *rx_addr)
+static _always_inline void rf_set_rx_buffer(unsigned char *rx_addr)
 {
     rx_addr += 4;
     rf_dma_set_dst_address(RF_RX_DMA, (unsigned int)(rx_addr));
@@ -655,7 +639,7 @@ static inline void rf_set_rx_buffer(unsigned char *rx_addr)
  * @param[in]   fifo_dep - the number of dma fifo is 2 to the power of fifo_dep.
  * @return      none
  */
-static inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
+static _always_inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
 {
     reg_rf_bb_tx_chn_dep = fifo_num; //tx_chn_dep = 2^2 =4 (have 4 fifo)
 }
@@ -665,7 +649,7 @@ static inline void rf_set_tx_dma_fifo_num(unsigned char fifo_num)
  * @param[in]   fifo_byte_size - the size of each dma fifo.
  * @return      none
  */
-static inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
+static _always_inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
 {
     reg_rf_bb_tx_size   = fifo_byte_size & 0xff; //tx_idx_addr = {tx_chn_adr*bb_tx_size,4'b0}// in this setting the max data in one dma buffer is 0x20<<4.And the The product of fifo_dep and bytesize cannot exceed 0xfff.
     reg_rf_bb_tx_size_h = fifo_byte_size >> 8;
@@ -678,7 +662,7 @@ static inline void rf_set_tx_dma_fifo_size(unsigned short fifo_byte_size)
  * @return  none.
  * @note       Attention:It is not necessary to call this function to adjust the settling time in the normal sending state.
  */
-static inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
+static _always_inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
 {
     tx_stl_us &= 0x0fff;
     write_reg16(0x170204, (read_reg16(0x170204) & 0xf000) | (tx_stl_us - 1));
@@ -691,7 +675,7 @@ static inline void rf_set_tx_settle_time(unsigned short tx_stl_us)
  * @return  none.
  * @note       Attention:It is not necessary to call this function to adjust the settling time in the normal packet receiving state.
  */
-static inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
+static _always_inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
 {
     rx_stl_us &= 0x0fff;
     write_reg16(0x17020c, (read_reg16(0x17020c) & 0xf000) | (rx_stl_us - 1));
@@ -703,7 +687,7 @@ static inline void rf_set_rx_settle_time(unsigned short rx_stl_us)
  * @return      none.
  * @note        Attention:when CRC length is 0,TX need to disable CRC.
  */
-static inline void rf_set_crc_len(unsigned char len)
+static _always_inline void rf_set_crc_len(unsigned char len)
 {
     reg_rf_crc_config2 = ((reg_rf_crc_config2 & (~FLD_RF_CRC_LENGTH)) | len);
 }
@@ -713,7 +697,7 @@ static inline void rf_set_crc_len(unsigned char len)
  * @param[in]   init_value - The CRC init value to be set for RF.
  * @return      none.
  */
-static inline void rf_set_crc_init_value(unsigned int init_value)
+static _always_inline void rf_set_crc_init_value(unsigned int init_value)
 {
     reg_rf_crc_init = init_value;
 }
@@ -726,7 +710,7 @@ static inline void rf_set_crc_init_value(unsigned int init_value)
  *              the crc_poly value would be 0x65b.
  * @return      none.
  */
-static inline void rf_set_crc_poly(unsigned int poly)
+static _always_inline void rf_set_crc_poly(unsigned int poly)
 {
     reg_rf_crc_poly = poly;
 }
@@ -739,7 +723,7 @@ static inline void rf_set_crc_poly(unsigned int poly)
  *              zigbee:The starting position is the first byte after SHR.
  * @return      none.
  */
-static inline void rf_set_crc_start_cal_byte_pos(unsigned char byte_pos)
+static _always_inline void rf_set_crc_start_cal_byte_pos(unsigned char byte_pos)
 {
     reg_rf_crc_config1 = (reg_rf_crc_config1 & (~FLD_RF_CRC_START_BYTE)) | byte_pos;
 }
@@ -749,7 +733,7 @@ static inline void rf_set_crc_start_cal_byte_pos(unsigned char byte_pos)
  * @param[in]   xor_value - XOR mask for CRC result (for no mask, should be 0)
  * @return      none.
  */
-static inline void rf_set_crc_xor_out(unsigned int xor_value)
+static _always_inline void rf_set_crc_xor_out(unsigned int xor_value)
 {
     reg_rf_crc_xorout = xor_value;
 }
@@ -759,7 +743,7 @@ static inline void rf_set_crc_xor_out(unsigned int xor_value)
  * @param[in]   order - CRC output byte order (1:MSByte first,0:LSByte first)
  * @return      none.
  */
-static inline void rf_set_crc_byte_order(unsigned char order)
+static _always_inline void rf_set_crc_byte_order(unsigned char order)
 {
     reg_rf_crc_config2 = (reg_rf_crc_config2 & 0xf7) | (order << 3);
 }
@@ -769,7 +753,7 @@ static inline void rf_set_crc_byte_order(unsigned char order)
  * @param[in]   config - crc config address pointer
  * @return      none.
  */
-static inline void rf_set_crc_config(const rf_crc_config_t *config)
+static _always_inline void rf_set_crc_config(const rf_crc_config_t *config)
 {
     rf_set_crc_init_value(config->init_value);
     rf_set_crc_poly(config->poly);
@@ -784,7 +768,7 @@ static inline void rf_set_crc_config(const rf_crc_config_t *config)
  * @param[in]   pipe_id -   The number of tx fifo.0<= pipe_id <=5.
  * @return      The write pointer of the tx.
  */
-static inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
+static _always_inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
 {
     if ((pipe_id > 5) && (pipe_id < 8)) {
         return reg_rf_dma_tx_wptr1((pipe_id - 6));
@@ -799,7 +783,7 @@ static inline unsigned char rf_get_tx_wptr(unsigned char pipe_id)
  * @param[in]   wptr    -   The pointer of write in tx terminal.
  * @return      none
  */
-static inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
+static _always_inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
 {
     if ((pipe_id > 5) && (pipe_id < 8)) {
         reg_rf_dma_tx_wptr1(0) = wptr;
@@ -813,7 +797,7 @@ static inline void rf_set_tx_wptr(unsigned char pipe_id, unsigned char wptr)
  * @param[in]   pipe_id -   The number of tx DMA.0<= pipe_id <=5.
  * @return  none.
  */
-static inline void rf_clr_tx_wptr(unsigned char pipe_id)
+static _always_inline void rf_clr_tx_wptr(unsigned char pipe_id)
 {
     if ((pipe_id > 5) && (pipe_id < 8)) {
         reg_rf_dma_tx_wptr1((pipe_id - 6)) = 0;
@@ -827,7 +811,7 @@ static inline void rf_clr_tx_wptr(unsigned char pipe_id)
  * @param[in]   pipe_id -The number of tx pipe.0<= pipe_id <=5.
  * @return      The read pointer of the tx.
  */
-static inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
+static _always_inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
 {
     if ((pipe_id > 5) && (pipe_id < 8)) {
         return reg_rf_dma_tx_rptr1((pipe_id - 6));
@@ -841,7 +825,7 @@ static inline unsigned char rf_get_tx_rptr(unsigned char pipe_id)
  * @param[in]   pipe_id -   The number of tx DMA.0<= pipe_id <=5.
  * @return  none.
  */
-static inline void rf_clr_tx_rptr(unsigned char pipe_id)
+static _always_inline void rf_clr_tx_rptr(unsigned char pipe_id)
 {
     if ((pipe_id > 5) && (pipe_id < 8)) {
         reg_rf_dma_tx_rptr1((pipe_id - 6)) = 0x80;
@@ -854,7 +838,7 @@ static inline void rf_clr_tx_rptr(unsigned char pipe_id)
  * @brief   This function serve to get the pointer of read in rx terminal.
  * @return  wptr    -   The pointer of rx_rptr.
  */
-static inline unsigned char rf_get_rx_rptr(void)
+static _always_inline unsigned char rf_get_rx_rptr(void)
 {
     return reg_rf_dma_rx_rptr;
 }
@@ -863,7 +847,7 @@ static inline unsigned char rf_get_rx_rptr(void)
  * @brief   This function serve to clear read pointer of rx terminal.
  * @return  none.
  */
-static inline void rf_clr_rx_rptr(void)
+static _always_inline void rf_clr_rx_rptr(void)
 {
     write_reg8(0x1708f5, 0x80); //clear rptr
 }
@@ -872,7 +856,7 @@ static inline void rf_clr_rx_rptr(void)
  * @brief   This function serve to get the pointer of write in rx terminal.
  * @return  wptr    -   The pointer of rx_wptr.
  */
-static inline unsigned char rf_get_rx_wptr(void)
+static _always_inline unsigned char rf_get_rx_wptr(void)
 {
     return reg_rf_dma_rx_wptr;
 }
@@ -1053,7 +1037,7 @@ void rf_set_access_code_len(unsigned char byte_len);
  * @param[in]   timeout_us  -   rx_timeout after timeout_us us,The maximum of this param is 0xfff.
  * @return      none.
  */
-static inline void rf_set_rx_timeout(unsigned short timeout_us)
+static _always_inline void rf_set_rx_timeout(unsigned short timeout_us)
 {
     reg_rf_rx_timeout = timeout_us - 1;
 }
@@ -1062,7 +1046,7 @@ static inline void rf_set_rx_timeout(unsigned short timeout_us)
  * @brief   This function serves to disable RF rx timeout.
  * @return  none.
  */
-static inline void rf_dis_rx_timeout(void)
+static _always_inline void rf_dis_rx_timeout(void)
 {
     reg_rf_ll_ctrl_1 &= ~(FLD_RF_RX_TIMEOUT_EN);
 }
@@ -1115,7 +1099,7 @@ unsigned char rf_get_crc_err(void);
  * @param[in]  byte_len  - The longest of rx packet.
  * @return     none.
  */
-static inline void rf_set_rx_maxlen(unsigned int byte_len)
+static _always_inline void rf_set_rx_maxlen(unsigned int byte_len)
 {
     reg_rf_rxtmaxlen0 = byte_len & 0xff;
     reg_rf_rxtmaxlen1 = (byte_len >> 8) & 0xff;
@@ -1260,7 +1244,7 @@ void rf_rx_fast_settle_set_cal_val(rf_rx_fast_settle_time_e rx_settle_time, unsi
  * @return     none.
  * @note       Attention:It is not necessary to call this function to adjust the wait time in the rx2tx process.
  */
-static inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
+static _always_inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
 {
     if (tx_wait_us > 0x0fff) {
         tx_wait_us = 0x0fff;
@@ -1274,7 +1258,7 @@ static inline void rf_set_tx_wait_time(unsigned short tx_wait_us)
  * @return     none.
  * @note       Attention:It is not necessary to call this function to adjust the wait time in the tx2rx process.
  */
-static inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
+static _always_inline void rf_set_rx_wait_time(unsigned short rx_wait_us)
 {
     if (rx_wait_us > 0x0fff) {
         rx_wait_us = 0x0fff;
@@ -1335,7 +1319,6 @@ void rf_ldot_ldo_rxtxlf_bypass_en(void);
  *              automatically perform the calibration function after closing.
  * @param[in]   none.
  * @return      none.
- * @note        Since this function distinguishes between RF modes, the function call must be made after the RF mode configuration function.
  */
 void rf_ldot_ldo_rxtxlf_bypass_dis(void);
 
