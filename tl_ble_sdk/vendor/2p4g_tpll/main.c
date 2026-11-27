@@ -27,73 +27,7 @@
 extern void user_init_deepRetn(void);
 extern void user_init_normal(void);
 extern void main_loop(void);
-
-#if (RF_DEBUG_IO_ENABLE)
-//debug_io
-#if (MCU_CORE_TYPE == MCU_CORE_TL323X)
-_attribute_ram_code_sec_ void rf_dbg_bb_set_pin(gpio_pin_e pin)
-{
-    unsigned char mask = 0x3F;//bit5~bit0
-    unsigned char val = 0x39;//function select DBG_BB
-    //note:  setting pad the function  must before  setting no_gpio function, cause it will lead to uart transmit extra one byte data at begin.(confirmed by minghai&sunpeng)
-    reg_gpio_func_mux(pin) = (reg_gpio_func_mux(pin) & mask) | val;
-    gpio_function_dis(pin);
-}
-
-_attribute_ram_code_sec_ void rf_enable_debug_IO(void)
-{
-    REG_ADDR8(0x170003) |= BIT(5);//default 0x0
-
-    REG_ADDR8(0x140d01) &= 0x0F;        // 140379[7:4] = 0
-    REG_ADDR8(0x140d01) |= BIT(0);        // 140379[0] = 1; if not set, B2/B3 not work.
-    REG_ADDR8(0x140d00) |= BIT(1);        // 140378[1] = 1
-    REG_ADDR8(0x140d00) |= BIT(2);        // 140378[2] = 1
-    REG_ADDR8(0x140d00) &= ~BIT(5);    // 140378[5] = 0
-
-    rf_dbg_bb_set_pin(GPIO_PA0); //tx_en
-    rf_dbg_bb_set_pin(GPIO_PA1); //tx_on
-    rf_dbg_bb_set_pin(GPIO_PA2); //rx_en
-    rf_dbg_bb_set_pin(GPIO_PA3); //clk_bb
-    rf_dbg_bb_set_pin(GPIO_PA4); //hit_sync
-
-    rf_dbg_bb_set_pin(GPIO_PB0); //sclk
-    rf_dbg_bb_set_pin(GPIO_PB1); //tx_data
-    rf_dbg_bb_set_pin(GPIO_PB2); //rx_data_vld
-    rf_dbg_bb_set_pin(GPIO_PB3); //rx_data
-}
-#else
-_attribute_ram_code_sec_ void dbg_io_set_pin(gpio_pin_e pin)
-{
-    unsigned char mask = 0x3F; //bit5~bit0
-    unsigned char val  = 0x4d; //function select DBG_BB
-    //note:  setting pad the function  must before  setting no_gpio function, cause it will lead to uart transmit extra one byte data at begin.(confirmed by minghai&sunpeng)
-    reg_gpio_func_mux(pin) = (reg_gpio_func_mux(pin) & mask) | val;
-    gpio_function_dis(pin);
-}
-
-_attribute_ram_code_sec_ void rf_enable_debug_IO(void)
-{
-    REG_ADDR8(0x170003) |= BIT(5);  //default 0x0
-
-    REG_ADDR8(0x140ca1) &= 0x0F;    // 140379[7:4] = 0
-    REG_ADDR8(0x140ca1) |= BIT(0);  // 140379[0] = 1; if not set, B2/B3 not work.
-    REG_ADDR8(0x140ca0) |= BIT(1);  // 140378[1] = 1
-    REG_ADDR8(0x140ca0) |= BIT(2);  // 140378[2] = 1
-    REG_ADDR8(0x140ca0) &= ~BIT(5); // 140378[5] = 0
-
-    dbg_io_set_pin(GPIO_PA0);       //tx_en
-    dbg_io_set_pin(GPIO_PA1);       //tx_on
-    dbg_io_set_pin(GPIO_PA2);       //rx_en
-    dbg_io_set_pin(GPIO_PA3);       //clk_bb
-    dbg_io_set_pin(GPIO_PA4);       //hit_sync
-
-//    dbg_io_set_pin(GPIO_PB0);       //sclk
-    dbg_io_set_pin(GPIO_PB1);       //tx_data
-    dbg_io_set_pin(GPIO_PB2);       //rx_data_vld
-    dbg_io_set_pin(GPIO_PB3);       //rx_data
-}
-#endif // (MCU_CORE_TYPE)
-#endif
+extern void rf_enable_bb_debug(void);
 
 #if (APP_FLASH_PROTECTION_ENABLE)
 
@@ -178,11 +112,7 @@ __INLINE void blc_app_system_init(void)
     wd_32k_stop();
     wd_stop();
     PLL_192M_D25F_64M_HCLK_N22_32M_PCLK_32M_MSPI_48M;
-
-    #if !defined(TLK_ONLY_BLE_HOST)
-        pm_set_dig_module_power_switch(FLD_PD_ZB_EN, PM_POWER_UP); //Temporarily placed, wait for the driver to confirm afterwards
-        rf_n22_dig_init();
-    #endif
+    rf_n22_dig_init();
 #elif (MCU_CORE_TYPE == MCU_CORE_TL323X)
     sys_init(DCDC_1P25_LDO_1P8, VBAT_MAX_VALUE_GREATER_THAN_3V6, INTERNAL_CAP_XTAL24M);
     pm_update_status_info(1);
@@ -233,7 +163,7 @@ _attribute_ram_code_ int main(void)
     }
 
 #if (RF_DEBUG_IO_ENABLE)
-    rf_enable_debug_IO();
+    rf_enable_bb_debug();
 #endif
 
     while (1) {

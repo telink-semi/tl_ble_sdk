@@ -127,6 +127,10 @@ extern "C"
         GEN_FSK_DATARATE_500KBPS = BIT(7),
         GEN_FSK_DATARATE_1MBPS   = BIT(8),
         GEN_FSK_DATARATE_2MBPS   = BIT(9),
+#if (MCU_CORE_TYPE == MCU_CORE_TL322X)
+        GEN_FSK_DATARATE_4MBPS   = BIT(10),
+        GEN_FSK_DATARATE_6MBPS   = BIT(11),
+#endif
     } gen_fsk_datarate_t;
 
     /** An enum describing the radio's sync word length.
@@ -172,6 +176,7 @@ extern "C"
     extern gen_fsk_generic_header_t GEN_FSK_GenericHeader;
 
     /** An enum describing the packet format of on-air data.
+     * The TL322x series does not currently support GEN_FSK_MODE_GENERIC_VARIABLE_FORMAT.
  *
  */
     typedef enum
@@ -417,6 +422,7 @@ extern "C"
  */
     extern void gen_fsk_set_pri_generic_length_adj(signed char length_adj);
 
+#if (MCU_CORE_TYPE != MCU_CORE_TL721X)
     /**
  * @brief      This function set the packet filter.
  * @param[in]  rf_pkt_flt - RF packet filtering parameters
@@ -426,6 +432,7 @@ extern "C"
  *             3. Interrupt:FLD_RF_IRQ_PKT_MATCH/FLD_RF_IRQ_PKT_UNMATCH
  */
     extern void gen_fsk_set_pkt_filter(rf_pkt_flt_t rf_pkt_flt);
+#endif
 
     /**
  * @brief      This function sets the length of CRC field

@@ -38,7 +38,7 @@ extern "C"
 #define TPLL_PRX_3BIT  4  // only tl323x support this mode
 #endif
 
-#define TPLL_MODE TPLL_PTX
+#define TPLL_MODE TPLL_PRX
 
 /* Flash Protection:
  * 1. Flash protection is enabled by default in SDK. User must enable this function on their final mass production application.
@@ -62,11 +62,21 @@ extern "C"
     #define BOARD_SELECT BOARD_321X_EVK_C1T335A20 //BOARD_321X_EVK_C1T335A20
 #elif (MCU_CORE_TYPE == MCU_CORE_TL323X)
     #define BOARD_SELECT BOARD_323X_EVK_C1T388A20
+#elif (MCU_CORE_TYPE == MCU_CORE_TL322X)
+    #define BOARD_SELECT BOARD_322X_EVK_C1T371A20
 #endif
 
-#define rf_stimer_get_tick()     stimer_get_tick()
-#define RF_SYSTEM_TIMER_TICK_1US SYSTEM_TIMER_TICK_1US
-#define RF_SYSTEM_TIMER_TICK_1MS SYSTEM_TIMER_TICK_1MS
+#if (MCU_CORE_TYPE == MCU_CORE_TL721X)
+    #define rf_stimer_get_tick()      rf_bb_timer_get_tick()
+    #define RF_SYSTEM_TIMER_TICK_1US  BB_TIMER_TICK_1US
+    #define RF_SYSTEM_TIMER_TICK_1MS  BB_TIMER_TICK_1MS
+
+#else
+    #define rf_stimer_get_tick()     stimer_get_tick()
+    #define RF_SYSTEM_TIMER_TICK_1US SYSTEM_TIMER_TICK_1US
+    #define RF_SYSTEM_TIMER_TICK_1MS SYSTEM_TIMER_TICK_1MS
+#endif
+
 ///////////////////////// UI Configuration ////////////////////////////////////////////////////
 #define UI_LED_ENABLE      0
 #define UI_KEYBOARD_ENABLE 1

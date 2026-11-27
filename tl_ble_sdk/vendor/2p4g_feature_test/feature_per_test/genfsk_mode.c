@@ -30,7 +30,7 @@
 
 #define TX  1
 #define RX  2
-#define RF_TX_RX_MODE   TX
+#define RF_TX_RX_MODE   RX
 static volatile unsigned char rf_run_step               = 0;
 
 // RF PARAMETER

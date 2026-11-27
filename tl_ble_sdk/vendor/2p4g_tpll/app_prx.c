@@ -55,6 +55,7 @@ TPLL_CrcConfig_t        TPLL_CrcConfig = {
            .len           = 2,
 };
 
+#if (MCU_CORE_TYPE != MCU_CORE_TL721X)
 /**
  *  @note  The rf_pkt_flt function matches from the high bit,
  *         You need to configure rf_pkt_mask and rf_pkt_match from the high bit when configuring it,
@@ -69,6 +70,7 @@ rf_pkt_flt_t TPLL_PktFlt = {
     .rf_pkt_mask_low        = 0x00000000,
     .rf_pkt_mask_high       = 0x00ffffff, //if bit is 1 means this bit should matched
 };
+#endif
 
 /**
  *  @note  The TPLL_GenericHeader_t function to set generic packet header,
@@ -110,7 +112,7 @@ void user_init_normal(void)
     #endif
 
     //rf configuration
-    TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+    TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
     TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
     TPLL_SetOutputPower(TPLL_POWER_INDEX_P0p0dBm);
     TPLL_SetAddressWidth(ADDRESS_WIDTH_5BYTES);

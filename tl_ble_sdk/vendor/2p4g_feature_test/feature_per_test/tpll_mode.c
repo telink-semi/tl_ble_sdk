@@ -235,7 +235,7 @@ void user_init_normal(void)
     tlkapi_debug_init();
     #endif
 
-    TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+    TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
     TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
     TPLL_SetRFChannel(chn);
     rf_param_init();
@@ -278,7 +278,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
             rf_reset_register_value();
             if(rf_run_step == 1){ //2404-2M
                 chn = 4;
-                TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+                TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
                 TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
                 TPLL_SetRFChannel(chn);
                 rf_param_init();
@@ -288,7 +288,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
             }
             else if(rf_run_step == 2){//2434-1M
                 chn = 34;
-                TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+                TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
                 TPLL_SetBitrate(TPLL_BITRATE_1MBPS);
                 TPLL_SetRFChannel(chn);
                 rf_param_init();
@@ -298,7 +298,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
             }
             else if(rf_run_step == 3){//2434-2M
                 chn = 34;
-                TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+                TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
                 TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
                 TPLL_SetRFChannel(chn);
                 rf_param_init();
@@ -308,7 +308,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
             }
             else if(rf_run_step == 4){//2474-1M
                 chn = 74;
-                TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+                TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
                 TPLL_SetBitrate(TPLL_BITRATE_1MBPS);
                 TPLL_SetRFChannel(chn);
                 rf_param_init();
@@ -318,7 +318,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
             }
             else if(rf_run_step == 5){//2474-2M
                 chn = 74;
-                TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+                TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
                 TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
                 TPLL_SetRFChannel(chn);
                 rf_param_init();
@@ -364,7 +364,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
         rf_reset_register_value();
         if(rf_run_step == 1){ //2404-2M
             chn = 4;
-            TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+            TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
             TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
             TPLL_SetRFChannel(chn);
             rf_param_init();
@@ -374,7 +374,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
         }
         else if(rf_run_step == 2){ //2434-1M
             chn = 34;
-            TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+            TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
             TPLL_SetBitrate(TPLL_BITRATE_1MBPS);
             TPLL_SetRFChannel(chn);
             rf_param_init();
@@ -384,7 +384,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
         }
         else if(rf_run_step == 3){ //2434-2M
             chn = 34;
-            TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+            TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
             TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
             TPLL_SetRFChannel(chn);
             rf_param_init();
@@ -394,7 +394,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
         }
         else if(rf_run_step == 4){ //2474-1M
             chn = 74;
-            TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+            TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
             TPLL_SetBitrate(TPLL_BITRATE_1MBPS);
             TPLL_SetRFChannel(chn);
             rf_param_init();
@@ -404,7 +404,7 @@ _attribute_ram_code_ void sdk_2p4g_main_loop(void)
         }
         else if(rf_run_step == 5){ //2474-2M
             chn = 74;
-            TPLL_SetFormatMode(TPLL_MODE_GENERIC_FORMAT);
+            TPLL_SetFormatMode(TPLL_MODE_LEGACY_FORMAT);
             TPLL_SetBitrate(TPLL_BITRATE_2MBPS);
             TPLL_SetRFChannel(chn);
             rf_param_init();

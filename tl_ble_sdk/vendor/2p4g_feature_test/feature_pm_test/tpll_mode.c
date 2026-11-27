@@ -186,8 +186,8 @@ void user_init_normal(void)
     rf_set_irq_mask(FLD_RF_IRQ_TX | FLD_RF_IRQ_TX_DS | FLD_RF_IRQ_TX_RETRYCNT | FLD_RF_IRQ_RX_DR | FLD_RF_IRQ_PKT_UNMATCH | FLD_RF_IRQ_PKT_MATCH);
 
 #if (RF_DEBUG_IO_ENABLE)
-    extern _attribute_ram_code_sec_ void rf_enable_debug_IO(void);
-    rf_enable_debug_IO();
+    extern void rf_enable_bb_debug(void);
+    rf_enable_bb_debug();
 #endif
     TPLL_WriteTxPayload(PTX_PIPE, ptx_buffer, (unsigned char *)tx_data, 32);
     TPLL_PTXTrig();

@@ -42,7 +42,9 @@
 #define TPLL_ERROR_NO_MEM                        (TPLL_ERROR_BASE_NUM + 6) /** No Memory for operation */
 #define TPLL_ERROR_INVALID_LENGTH                (TPLL_ERROR_BASE_NUM + 7) /** Invalid Length */
 
-/**@brief Telink primary link layer mode. */
+/**@brief Telink primary link layer mode.
+ * * The TL322x series does not currently support TPLL_MODE_GENERIC_FORMAT
+ * */
 typedef enum
 {
     TPLL_MODE_LEGACY_FORMAT = 0, /**< old 9 bit header variable packet format radio mode. */
@@ -94,8 +96,9 @@ typedef struct
 
 extern TPLL_CrcConfig_t TPLL_CrcConfig;
 
-
+#if (MCU_CORE_TYPE != MCU_CORE_TL721X)
 extern rf_pkt_flt_t TPLL_PktFlt;
+#endif
 
 /**@brief Telink primary link layer bitrate mode. */
 typedef enum
@@ -641,12 +644,14 @@ void TPLL_GenericHeaderSet(TPLL_GenericHeader_t GenericHeader);
  */
 void TPLL_CrcSet(TPLL_CrcConfig_t crc_cfg);
 
+#if (MCU_CORE_TYPE != MCU_CORE_TL721X)
 /**
  * @brief       This function set the packet filter.
  * @param[in]   TPLL_PktFlt_t - RF packet filtering parameters
  * @return      none.
  */
 void TPLL_PktFilter(rf_pkt_flt_t PktFlt);
+#endif
 
 /**
  * @brief   This function serve to enable/disable generic format mode ack

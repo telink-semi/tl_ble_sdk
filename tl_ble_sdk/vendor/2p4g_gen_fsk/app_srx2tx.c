@@ -77,6 +77,7 @@ gen_fsk_generic_header_t GEN_FSK_GenericHeader = {
     .h1_val      = 0,
 };
 
+#if (MCU_CORE_TYPE != MCU_CORE_TL721X)
 /**
  *  @note  The rf_pkt_flt function matches from the high bit,if filter filed have the bytes you want than will be matched.
  *         You need to configure rf_pkt_mask and rf_pkt_match from the high bit when configuring it,
@@ -91,6 +92,7 @@ rf_pkt_flt_t GEN_FSK_PktFlt = {
     .rf_pkt_mask_low        = 0x00000000,
     .rf_pkt_mask_high       = 0x00ffffff, //if bit is 1 means this bit should matched
 };
+#endif
 
 _attribute_ram_code_sec_ void rf_irq_handler(void)
 {
@@ -163,9 +165,11 @@ void user_init_normal(void)
     gen_fsk_channel_set(17);
     gen_fsk_radio_state_set(GEN_FSK_STATE_AUTO); //set transceiver to basic RX state
     gen_fsk_rx_settle_set(89);
+#if (MCU_CORE_TYPE != MCU_CORE_TL721X)
     #if (PRI_FLT_MODE_EN)
     gen_fsk_set_pkt_filter(GEN_FSK_PktFlt);
     #endif
+#endif
     delay_us(90); //wait for rx settle
 
     //irq configuration

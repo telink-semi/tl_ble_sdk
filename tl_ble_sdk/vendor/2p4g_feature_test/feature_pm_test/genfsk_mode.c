@@ -173,8 +173,8 @@ void user_init_normal(void)
     core_interrupt_enable();
 
 #if (RF_DEBUG_IO_ENABLE)
-    extern _attribute_ram_code_sec_ void rf_enable_debug_IO(void);
-    rf_enable_debug_IO();
+    extern void rf_enable_bb_debug(void);
+    rf_enable_bb_debug();
 #endif
 
     gen_fsk_write_payload(tx_buffer, tx_payload, TX_PAYLOAD_LEN);
