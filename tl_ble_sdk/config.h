@@ -31,6 +31,7 @@
 #define CHIP_TYPE_TL322X    7
 #define CHIP_TYPE_TL323X    8
 #define CHIP_TYPE_TL521X    9
+#define CHIP_TYPE_TL523X    10
 
 #ifndef CHIP_TYPE
 #define CHIP_TYPE           CHIP_TYPE_B91
@@ -48,6 +49,7 @@
 #define MCU_CORE_TL322X     7
 #define MCU_CORE_TL323X     8
 #define MCU_CORE_TL521X     9
+#define MCU_CORE_TL523X     10
 
 #if(CHIP_TYPE == CHIP_TYPE_B91)
     #define MCU_CORE_TYPE   MCU_CORE_B91
@@ -63,6 +65,8 @@
     #define MCU_CORE_TYPE   MCU_CORE_TL323X
 #elif(CHIP_TYPE == CHIP_TYPE_TL521X)
     #define MCU_CORE_TYPE   MCU_CORE_TL521X
+#elif(CHIP_TYPE == CHIP_TYPE_TL523X)
+    #define MCU_CORE_TYPE   MCU_CORE_TL523X
 #endif
 
 #if (MCU_CORE_TYPE == MCU_CORE_TL322X) && defined(TLK_ONLY_BLE_HOST)

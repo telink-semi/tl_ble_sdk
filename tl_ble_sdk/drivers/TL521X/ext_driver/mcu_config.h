@@ -31,6 +31,8 @@
  *            these are hardware feature !!!
  */
 
+#define NEW_CHIP_DEFAULT_USE_RANDOM_STATIC                      1
+#define ENHANCED_RANDOM_STATIC_ADDRESS_SUPPORT_EN               1
 
 /**
  * @brief   Public Device Address Company ID for this chip
@@ -47,18 +49,22 @@
     GD25LQ16E   0x4b        0x1560c8    GD
     TH25Q32U    0x4b        0x1660cd    TH
  */
-#define FLASH_P25Q80U_SUPPORT_EN                                0
 #define FLASH_P25Q80SU_SUPPORT_EN                               1
 #define FLASH_P25Q16SU_SUPPORT_EN                               1
+#define FLASH_TH25Q32U_SUPPORT_EN                               1
+
+
+#define FLASH_GD25LE80E_SUPPORT_EN                              0
+#define FLASH_GD25LE16E_SUPPORT_EN                              0
+#define FLASH_P25Q80U_SUPPORT_EN                                0
 #define FLASH_P25Q32SU_SUPPORT_EN                               0
 #define FLASH_P25Q128L_SUPPORT_EN                               0
 #define FLASH_P25Q128H_SUPPORT_EN                               0
 
-#define FLASH_GD25LE80E_SUPPORT_EN                              1
-#define FLASH_GD25LE16E_SUPPORT_EN                              1
+
 #define FLASH_GD25LQ16E_SUPPORT_EN                              0
 
-#define FLASH_TH25Q32U_SUPPORT_EN                               1
+
 
 /**
  * @brief   RF THREE CHANNEL CALIBRATION
@@ -70,7 +76,7 @@
 /**
  * @brief   MAC address burning on EFUSE/OTP
  */
-#define BUILT_IN_MAC_ON_DEVICE                                  1
+#define BUILT_IN_MAC_ON_DEVICE                                  0
 
 
 

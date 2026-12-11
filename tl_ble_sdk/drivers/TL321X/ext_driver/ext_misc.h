@@ -68,11 +68,11 @@
     unsigned char mac[8];
     efuse_get_ieee_addr(mac);
 
-    u8 empty_8_byte_0[8] = {0, 0, 0, 0, 0, 0, 0, 0};
-    u8 empty_8_byte_F[8] = {0XFF, 0XFF, 0XFF, 0XFF, 0XFF, 0XFF, 0XFF, 0XFF};
-    if(memcmp(mac, empty_8_byte_0, 8) && memcmp(mac, empty_8_byte_F, 8)){
-        if(length > 8){
-            length = 8;
+    u8 empty_6_byte_0[6] = {0, 0, 0, 0, 0, 0};
+    u8 empty_6_byte_F[6] = {0XFF, 0XFF, 0XFF, 0XFF, 0XFF, 0XFF};
+    if(memcmp(mac, empty_6_byte_0, 6) && memcmp(mac, empty_6_byte_F, 6)){
+         if(length > 6){
+            length = 6;
         }
         memcpy(mac_read, (u8*)mac, 6);
 

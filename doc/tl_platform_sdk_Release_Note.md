@@ -1,3 +1,439 @@
+## V4.2.0
+
+### Version
+
+* SDK Version: tl_platform_sdk V4.2.0
+* Chip Version
+  - TLSR921x/TLSR951x(B91)(A0/A1/A2),TLSR922x/TLSR952x(B92)(A3/A4),TL751X(A1),TL721X(A2/A3),TL321X(A1/A2/A3/A4),TL322X(A1/A2),TL323X(A0/A1),TL752X(A0),TL521X(A0),TL753X(A1),TL523X(A0)
+* Hardware EVK Version
+  * TLSR951x(B91): C1T213A20
+  * TLSR952x(B92): C1T266A20
+  * TL751X: C1T368A20
+  * TL721X: C1T315A20 In the C1T315A20_V1_5 and earlier versions, the PD4 pin used for KEY1 is not available for any functional use.
+  * TL321X: C1T335A20
+  * TL322X: C1T371A20
+  * TL323X: C1T388A20
+  * TL752X: C1T387A20
+  * TL521X: C1T416A20
+  * TL753X: C1T440A20
+  * TL523X: C1T447A20
+* Hardware AIOT_DK1 Version
+  * C1TXA104
+* Demo Platform Requirements
+
+  | Demo Name       | Main Board | Sub-Board            |
+  |-----------------|------------|----------------------|
+  | Codec_Demo      | AIOT_DK1   | C1TXA8(AIOT-CODEC1/AIOT-CODEC2)  |
+  | Sensor_Lcd_Demo | AIOT_DK1   | C1TXA99              |
+  | Camera_Demo     | AIOT_DK1   | C1TXA99 + OV7670     |
+  | Other demos     | EVK        | —                    |
+
+* Toolchain Version
+  - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
+  - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x, TL751x, TL752x, TL753x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
+  - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+  - TL523X: gcc14(xPack GNU RISC-V GCC14.2 (riscv-none-elf)) [Only Telink VS Code Extension]
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Note
+* The key words **MUST**, **MUST NOT**, **SHOULD**, and **MAY** in this release note are to be interpreted as described in [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119).
+
+### Features
+* **lpd**
+  * (TL323X): Add interrupt mode for lpd power-down protection.(merge_requests/@3064)
+* **adc**
+  * (TL753X): add adc demo and calibration logic.(merge_requests/@2748)
+* **pm**
+  * (B92/TL321x/TL322x/TL323x/TL521x/TL721x/TL751x/TL753x): Added a pad filter wake source, When using the timer or the pad filter for wake-up, the filtering function will be enabled. (merge_requests/@3161)
+  * (TL753X): Add pad wake-up 10K pull up Mistake Proofing. (merge_requests/@3070/@3120)
+* **audio**
+  * (TL753X):Audio DAC select DRV_CODEC_DAC_NG_ENABLE macro, which has best DAC SNR performance. (merge_requests/@3073)
+  * (TL753X):The Audio DAC enables the DSS and NG related registers by default; Set I2S clk enalbe at audio_i2s_config_init interface. (merge_requests/@3095)
+  * (TL753X):When PLL0 is configured to 240M Hz, the audio aclk can be configured to 40M Hz.(merge_requests/@3139)
+  * (TL753X):Added audio_hac_set_out_data_rate interface and update audio_hac_set_in_data_rate inteface. (merge_requests/@3167)
+* **rf**
+  * (TL321X): Added PTA-related drivers and adapted the demo accordingly. (merge_requests/@3086)
+  * (TL322X): Added the rf_set_pri_4M_mode/rf_set_pri_6M_mode interfaces for setting private 4M/6M mode. (merge_requests/@3138)
+* **can**
+  * (TL322X): Optimize the CAN timing configuration interface. (merge_requests/@3098)
+* **spi**
+  * (TL322X): Add spi_get_baudrate interface, which returns the SPI clock actually configured in hardware. (merge_requests/@3145)
+* **flash**
+  * (B91/B92/TL721X/TL751X/TL321X/TL322X/TL323X/TL753X/TL521X): Add the `flash_erase_handler_t` type and the `flash_erase_by_sector` function pointer to the flash driver, so the sector erase implementation can be switched at runtime, The pointer is initialized to `flash_erase_sector`.(merge_requests/@3223)
+* **uart**
+  * (B91/B92/TL721X/TL751X/TL321X/TL322X/TL323X/TL752X/TL752X/TL521X): Add API to read actual hardware baud rate. (merge_requests/@3140)
+* **i2c**
+  * (B91/B92/TL321X/TL721X/TL322X/TL323X/TL521X/TL751X/TL753X): Add the `i2c_master_trigger_stop()` interface, which launches a STOP cycle immediately so that the application can terminate the current transfer (for example when a NACK is received) without writing `reg_i2c_sct1` directly. The I2C demos (V1.0/V1.1) are updated to use this interface. (merge_requests/@3212)
+* **link**
+  * (TL321X)：Update link file and startup file to support different sram size quickly configure.(merge_requests/@3165)
+* **flash**
+  * (TL322X) Added erase suspend/resume support: `flash_erase_suspend()`, `flash_erase_resume()` and `flash_is_suspend()`, so that an interrupt can read flash while a sector/block erase is in progress. It is optional and only useful when the erase latency must be bounded; only GD25LQ16E and GD25LQ80E are supported, and a project that uses it must re-evaluate it when the flash model changes. It is compiled out by default and enabled per project with `FLASH_ERASE_SUSPEND_ENABLE`. In the suspend window only the read interfaces are supported: a program/erase call made there waits for the erase to finish and therefore hangs, buffer the data in RAM and write it after the resume. On a handshake timeout `flash_erase_suspend()`/`flash_erase_resume()` return `DRV_API_TIMEOUT` instead of `DRV_API_FAILURE`: SUCCESS/FAILURE means XIP is available, while TIMEOUT means the erase is still running with XIP disabled, flash must not be touched until a later retry. Two suspend requests must also be at least 100us apart. (merge_requests/@2534)
+  * (TL322X) Added a timeout to every program/erase operation. It is counted in status polling loops, so the driver needs no clock and works before the clock is configured: `FLASH_BUSY_TIMEOUT_LOOPS` for the operation itself, `FLASH_SUSPEND_TIMEOUT_LOOPS` for the suspend/resume handshake. (merge_requests/@2534)
+  * (TL322X) Added the weak function `flash_timeout_handler()` to choose the recovery policy after a timeout. The library default returns `FLASH_TIMEOUT_RECOVER_WAIT`, which keeps polling until the device is idle and never resets the chip by itself, the watchdog is the upper bound; reimplement it and return `FLASH_TIMEOUT_RECOVER_RESET` to reset through `drv_timeout_handler()`. The command, address and MSPI error flags of the timed-out operation are kept in `g_flash_timeout_info`. A reset done this way is reported as `DRV_API_ERROR_TIMEOUT_FLASH`, readable after reboot with `drv_get_error_code()`. (merge_requests/@2534)
+  * (TL322X) Added `flash_get_mspi_error()`, which returns the MSPI error flags left by an XIP / manual command conflict. It only reads registers and never accesses flash, so it is safe to call with XIP disabled, including from an exception handler. (merge_requests/@2534)
+  * (TL322X) Added `flash_erase_sector_ex()` and `flash_page_program_ex()`, which return `drv_api_status_e`. The existing interfaces keep their names and parameters. (merge_requests/@2534)
+  * (TL322X) Added the `flash_write_ac.link` link script, the `FLASH_WRITE_AC` (RAM image) and `FLASH_WRITE_AC_Demo` (firmware) project configurations, and the `flash_boot.link` window assertions, for scenarios where flash erase and program are separated from the bootloader. (merge_requests/@3257)
+* **ctb**
+  * (TL322X): Optimize the CTB interface. Refactor the code by splitting ctb_init into separate interfaces: ctb_init, ctb_enable, and ctb_irq_enable, making it more flexible to use.(merge_requests/@3159)
+* **sd adc**
+  * (TL323X): Added temperature sensor calibration. The calibration value is read from flash (priority) or efuse and applied to the temperature conversion.(merge_requests/@3102) 
+* **lpd**
+  * (TL753X) Add LPD Flash power‑down protection feature to improve system robustness.(merge_requests/@2904) 
+
+### Bug Fixes
+* **rf**
+  * (TL322X/TL321X/TL323X/TL721X/TL751X/TL721X/TL521X): Fixed the issue where CRC-related configurations are reset during rate switching among BLE/Private/Zigbee modes. (merge_requests/@3069)(merge_requests/@3110)(merge_requests/@3130)(merge_requests/@3198)
+    * Detailed description: After the mode initialization is completed and relevant CRC configurations including CRC length, initial value, and polynomial are modified, switching the RF mode and calling the initialization function again (such as rf_set_ble_1M_mode under BLE mode)will reset the customized CRC-related configurations.
+    * Fixing effect: After the modification, the CRC-related parameters configured by the upper layer are not overwritten.
+    * Update suggestion: Must update to this release.
+
+  * (TL322X)Fixed the issue where communication anomalies occurred in 4M/6M modes after modifying the MI value by calling rf_set_rx_modulation_index/rf_set_tx_modulation_index.(merge_requests/@3114)
+    * Detailed description:After setting the modulation index (MI) to 0.32 via rf_set_rx_modulation_index / rf_set_tx_modulation_index in 4M/6M mode, a communication failure occurs.
+    * Fixing effect: After the modification, in 4M/6M mode, setting the MI value via rf_set_rx_modulation_index / rf_set_tx_modulation_index no longer causes communication failures.
+    * Update suggestion: Customers who use 4M/6M mode and modify the MI value MUST update to this release.
+
+  * (TL521X): Fixed the abnormal old path channel issue in BLE S2/S8 mode.(merge_requests/@3182)
+    * Detailed description: In BLE S2/S8 mode, using the old path channel causes communication abnormalities.
+    * Fixing effect: After the modification, enabling the old path channel in BLE S2/S8 mode will not cause communication abnormalities.
+    * Update suggestion: Customers who use BLE S2/S8 mode and enable the old path channel must update to this version.
+
+  * (TL321X/TL323X)Fix the issue that PLL frequency locking anomaly may occur in subsequent manual tx calls.(merge_requests/@3138)
+    * Detailed description:An RF frequency anomaly issue may occur when calling rf_set_txmode() directly to transmit packets after initialization is completed.
+    * Fixing effect: After the fix, calling rf_set_txmode() to transmit packets after initialization is completed works normally.
+    * Update suggestion: Must be updated.
+
+  * (TL751X)Fix RF_Demo compile error.(merge_requests/@3270)
+    * Detailed description:RF_Demo fails to compile because the function rf_set_crc_config() is undefined. The function definition has now been added to rf_common.h.
+    * Fixing effect: After the fix, RF_demo compiles successfully.
+    * Update suggestion: Must be updated.
+    
+* **flash**
+  * (TL322X) Fixed the issue where flash reads may be abnormal after calling the suspend interface.(merge_requests/@3232)
+    * Detailed description: After calling flash_erase_suspend() during a flash erase, flash may not be in the IDLE state, which causes abnormal flash data reads.
+    * Fixing effect: After the fix, the flash_erase_suspend interface waits until flash is in the IDLE state before returning, ensuring normal flash reads.
+    * Update suggestion: Customers who use the flash suspend/resume feature MUST update to this release.
+
+* **i2c**
+  * (B91/B92/TL321X/TL721X/TL322X/TL323X/TL521X/TL751X/TL753X): Fix the issue where `i2c_get_master_wr_status()` returned the raw register value instead of the `i2c_master_wr_e` enumeration. (merge_requests/@3212)
+    * Detailed description: The interface returned `reg_i2c_sct1 & FLD_I2C_LS_ID_R` directly. When the read bit (0x40) was set, it returned 0x40, which is not equal to `I2C_MASTER_READ` (1), so the read-direction branch of the master NACK interrupt handler could never be entered and the NACK handling of a read transfer was never executed.
+    * Fixing effect: The interface now returns I2C_MASTER_WRITE/I2C_MASTER_READ, so the master NACK interrupt can correctly distinguish the read and write direction and handle the NACK accordingly.
+    * Update suggestion: Customers who call `i2c_get_master_wr_status()` or rely on the master NACK interrupt handler MUST update to this release.
+  * (TL751X/TL753X): Unify the master and slave RX DMA channel into a single `i2c_dma_rx_chn` variable. (merge_requests/@3212)
+    * Detailed description: The driver kept the master and slave RX DMA channel in two separate variables (`i2c_master_dma_rx_chn` and `i2c_slave_dma_rx_chn`). On TL751X/TL753X, `i2c_set_rx_dma_config()` only assigned the master variable; the slave variable was never initialized and kept the default value 0, so the slave RX DMA always used DMA channel 0 instead of the channel configured by the application.
+    * Fixing effect: After the fix, master and slave RX share `i2c_dma_rx_chn`; the channel set by `i2c_set_rx_dma_config()` takes effect for both master and slave, and the slave no longer unexpectedly occupies DMA channel 0.
+    * Update suggestion: Customers who use the I2C slave RX DMA on TL751X/TL753X MUST update to this release.
+* **audio**
+  * (TL753X)Fix audio distortion for small signals after enabling the DAC DSS function.(merge_requests/@3167)
+    * Detailed description:Adjusted the DSS threshold from 56 to 70 in audio_codec_output_init interface to resolve audio distortion under small signals.
+    * Fixing effect: After the fix, audio output is normal for small signals.
+    * Update suggestion: Must be updated.
+* **sd adc**
+  * (TL323X): Fixed the ADC calibration variable definitions so they are not lost after deep retention wake-up.
+    * Detailed description: The ADC calibration flags in efuse.c were defined as normal global variables, so they were lost after deep retention wake-up and reverted to their default values, leading to incorrect calibration decisions.
+    * Fixing effect: The ADC calibration variables are now placed in the retention RAM (`_attribute_data_retention_sec_`) and are preserved across deep retention wake-up.
+    * Update suggestion: Customers who use deep retention sleep together with ADC calibration MUST update to this release.
+* **flash**
+  * (TL323X): Added the missing 256K flash support in the calibration address definitions (cap value and IEEE address ).
+    * Detailed description: The calibration address table in calibration.h/calibration.c did not define the 256K flash entries, so on 256K flash devices the cap value and IEEE addresscould not be read.
+    * Fixing effect: The 256K flash addresses are now defined and the FLASH_SIZE_256K case is handled, so calibration values are read correctly on 256K flash.
+    * Update suggestion: Customers using 256K flash MUST update to this release.
+* **sar adc**
+  * (TL321X/TL721X/TL322X/TL751X/TL521X/TL522X/TL523X/TL753X)Enabling the ADC function, running it, and then disabling it results in approximately 80μA of extra current consumption compared to the scenario where the ADC was never enabled.(merge_requests/@3185)
+    * Detailed description: Since the VBATDIV voltage divider circuit operates independently of the ADC power supply, it must be disabled after sampling to prevent static current loss. The optimized adc_power_off interface now shuts down VBATDIV, and there is no need to reconfigure the ADC the next time it is used.
+    * Fixing effect: After the fix, there is no extra current consumption when the ADC is disabled after being enabled and run, compared to the scenario where the ADC was never enabled.
+    * Update suggestion: Must be updated.
+
+* **audio demo**
+  * (TL753X): Fix the compile errors of AUDIO_Demo V1.4.(merge_requests/@3225)
+    * Detailed description: app_anc.c referenced the undefined debug variable AAAAA_DEBUG1, and app_codec.c/app_mix.c called pm_audio_pll_power_down() without a declaration when the PLL0 audio clock source is selected, so these audio demos failed to compile.
+    * Fixing effect: The debug code is removed and the missing declaration is added, so AUDIO_Demo V1.4 builds and runs normally.
+    * Update suggestion: Customers who use AUDIO_Demo V1.4 MUST update to this release.
+
+* **USB0**
+  * (TL753X) Remove the configuration of PA3 and PA4 during USB0 initialization. (merge_requests/@3258)
+    * Detailed description: During USB0 initialization, PA3 and PA4 were configured as floating; when using USB0 on the TL753X, no configuration of PA3 and PA4 is required.
+    * Fix effect: Remove the configuration of PA3 and PA4 during USB0 initialization.
+    * Update recommendation: Customers using PA3/PA4 and USB0 simultaneously must update.
+
+* **USB0/USB1**
+  * (TL753X) Update the status check before USB power-on. (merge_requests/@3088)
+    * Detailed description: When turning on USB power, there was no check whether the power was already on, causing the USB that was initialized first to be reset when USB0 and USB1 are used simultaneously.
+    * Fix effect: Check whether the power is already on before turning it on; if already on, do nothing.
+    * Update recommendation: Customers using USB0 and USB1 simultaneously must update.
+
+* **trng**
+  * (TL323X) Fix an issue where, when TRNG_MODE is set to TRUE_RANDOM_MODE, the first 32 bytes are always the same after each reset. (merge_requests/@3283)
+    * Detailed description: When TRNG_MODE is set to TRUE_RANDOM_MODE, the value returned by trng_rand after each reset is the same as the one generated after the previous reset.
+    * Fix effect: After the fix, the first 32 bytes are also random after each reset.
+    * Update recommendation: Customers using trng must update.
+
+### Refactoring
+* **pm**
+  * (B91/B92/TL321x/TL322x/TL323x/TL521x/TL721x/TL751x/TL753x): Renamed sys_reboot to tlk_sys_reboot. This is a code adjustment made to prevent the function name sys_reboot from colliding with a customer's function; it does not affect upper-layer usage. (merge_requests/@3199)
+* **rf**
+  * (TL321X/TL323X/TL721X): Refactored and optimized all Fast Settle-related APIs; for consecutively addressed RF registers, read/write operations are coalesced into burst accesses. (merge_requests/@3111)
+  * (TL322X/TL321X/TL323X/TL721X/TL751X/TL721X/TL521X): Updated the comments of the rf_set_tx_wait_time/rf_set_rx_wait_time interfaces; added the __attribute__((optimize("-fno-tree-switch-conversion"))) attribute to the rf_set_ble_chn and rf_set_chn interfaces, and added the _attribute_ram_code_sec_noinline_ attribute to the rf_set_ble_chn interface.(merge_requests/@3198)
+  * (TL322X): Refactored rf_fast_settle_get_val API in RF_FAST_SETTLE_TEST case. (merge_requests/@3256)
+* **audio**
+  * (TL753X): Optimize the internal timing of the audio initialization interface. (merge_requests/@3204,merge_requests/@3264)
+* **exception**
+  * (B91/B92/TL321X/TL721X/TL751X/TL521X/TL322X/TL323X/TL752X/TL753X): Moved exception.c/exception_n22.c from demo/vendor/common/<chip> to chip/<chip>/drivers (chip/tl752x/driver for TL752X), so that the exception handling code belongs to the driver layer. The Eclipse project linked resources are updated to the new paths; projects that reference the old paths in custom build scripts MUST update them as well. The trap CSR snapshot is now taken at the beginning of trap_entry() instead of in except_handler(), so the mtval/mepc/mstatus/mcause/mdcause values are captured for every trap, including interrupts.(merge_requests/@3174)
+* **rf**
+  * (B91/B92/TL321X/TL721X/TL751X/TL521X/TL322X/TL323X/TL752X/TL753X): Enabled __always_inline force-inlining for several functions to reduce call overhead. No API or behavioral changes. (merge_requests/@3198)
+* **lpd**
+  * (TL521X):Adjust LPD level to 1.703 V to prevent the minimum operating voltage of a few chips from going above 1.8 V with LPD enabled, and preserve Flash low-voltage protection.(merge_requests/@3234)
+* **flash**
+  * (B91/B92/TL751X/TL721X/TL321X/TL322X/TL323X/TL752X/TL521X/TL753X): Added the flash erase/write endurance remarks to the flash driver interfaces. The data-area erase/program interfaces (flash_erase_sector/flash_erase_block_32k/flash_erase_block_64k/flash_page_program/flash_quad_page_program and the internal flash_write helper) now note that the erase/write endurance of the flash data area is 100,000 cycles and that read operations do not affect the endurance, and suggest wear-leveling for applications that frequently update data; the status-register interfaces (flash_write_status and the flash_write_status_mid*/flash_lock_mid*/flash_unlock_mid* series under the drivers/flash folder) now note that the erase/write endurance of the status registers is also 100,000 cycles and that exceeding this limit may cause the status register data to be stored incorrectly. A file-level endurance statement is also added to flash.h (hal_flash.h for TL752X).(merge_requests/@3248)
+
+### BREAKING CHANGES
+* **can** 
+    * (TL322X/TL521X) canfd_cal_timing_config/can_cal_timing_config: Since the sampling point is provided as a range, remove the `sampling_rate` parameter. Pass parameters via the `rate_cfg` member of the structure.(merge_requests/@3024)
+* **system** 
+  * (TL323X/TL321X/TL721X) Delete interface clock_mspi_clk_config/clock_cclk_hclk_pclk_config/pm_set_power_mode。(merge_requests/@3058)(merge_requests/@3193)
+* **rf** 
+  * (TL322X/TL321X/TL323X/TL721X/TL751X/TL721X/TL521X): Removed the rf_crc_config struct array; CRC configuration is now done via RF_CRC_CONFIG_DEFAULT_PTR(idx) or customized. (merge_requests/@3198)
+* **lpc**
+  * (TL322X) Fixed the issue that the DMA source data of `lpc_pem_flash_prot_config()` was a local stack variable, and changed the usage of this function. (merge_requests/@3214)
+    * Detailed description: The DMA source data was a local stack variable of `lpc_pem_flash_prot_config()`. The DMA reads the source address at the time of the LPC/PEM trigger, but the stack had been freed after the function returned, so an unpredictable value was written to reg_rst(SC+0x20) during power-down and the flash protection did not work as expected. In addition, lpc_pem_flash_prot_config() no longer calls pem_init() internally, so pem_init() MUST be called once before lpc_pem_flash_prot_config(), and MUST NOT be called again after the LPC protection is enabled(such as when using other PEM channels), otherwise the whole PEM module will be reset and the power-down protection will fail.
+    * Fixing effect: The DMA source is now the fixed RAM address 0x10 reserved by the cstartup (the address and value are defined by the `LPC_FLASH_PROT_VALUE_ADDR`/`LPC_FLASH_PROT_REG_RST_VALUE` macros in `lpc_flash_prot.h`, shared by cstartup_flash.S/cstartup_nvm.S/cstartup_ram.S), which is initialized at every cold boot/image download, so the value written to reg_rst is always 0x80810880.
+    * Update suggestion: Customers using LPC power down protection feature MUST update to this release, and MUST call pem_init() once before lpc_pem_flash_prot_config(). In multi-boot projects, all firmwares in the boot chain MUST reserve the same RAM address; customers with custom cstartup copies MUST update them as well.
+* **sd adc** 
+  * (TL323X) `sd_adc_calculate_temperature()` adds a new parameter `type` (`sd_adc_result_type_e`) to support both TEMP_VALUE and TEMP_VALUE_10X result types. Callers MUST change `sd_adc_calculate_temperature(code)` to `sd_adc_calculate_temperature(code, type)`.
+* **qdec**
+  * (TL322X): Add support for a second QDEC module (QDEC1), selected via the new `qdec_num_e` parameter.(merge_requests/@3275)
+  * Detailed description: A second QDEC channel has been added, so the qdec_set_pin/qdec_set_mode/qdec_clk_en/qdec_get_count_value/qdec_reset/qdec_set_debouncing interfaces have a new num (qdec_num_e, QDEC0/QDEC1) parameter for selecting the QDEC module. Callers must update their existing calls, e.g. changing qdec_set_mode(mode) to qdec_set_mode(num, mode).
+  * Update suggestion: If using the second QDEC, it must be updated.
+### Performance Improvements
+* **ir**
+  * (TL321X/TL721X/TL322X): Optimize the IR learning distance to improve the performance of infrared signal reception and enhance the reliability of remote control learning functionality.(merge_requests/@2577)
+* **sys**
+  * (TL521X/TL323X): Optimized the RF performance and added a setting interface for the peak current range in pm.h. (merge_requests/@3106)(merge_requests/@3143)
+* **rf**
+  * (TL321X): Optimize the RX PER performance for Zigbee and 2M modes when the transmit power is low. (merge_requests/@3179)
+* **mspi**
+  * (TL753X): Enable the XIP timeout function by default in the D25F startup file to save power.(merge_requests/@3296)
+
+## V4.2.0
+
+### 版本
+
+* SDK 版本: tl_platform_sdk V4.2.0
+* 芯片版本
+  - TLSR921x/TLSR951x(B91)(A0/A1/A2),TLSR922x/TLSR952x(B92)(A3/A4),TL751X(A1),TL721X(A2/A3),TL321X(A1/A2/A3/A4),TL322X(A1/A2),TL323X(A0/A1),TL521X(A0),TL753X(A1)
+* 硬件评估板版本
+  * TLSR951x(B91): C1T213A20
+  * TLSR952x(B92): C1T266A20
+  * TL751X: C1T368A20
+  * TL721X: C1T315A20 在C1T315A20_V1_5及之前版本中，KEY1所使用的PD4引脚无法作为任何功能使用。
+  * TL321X: C1T335A20
+  * TL322X: C1T371A20
+  * TL323X: C1T388A20
+  * TL323X: C1T387A20
+  * TL521X: C1T416A20
+  * TL753X: C1T440A20
+  * TL523X: C1T447A20
+* 硬件AIOT_DK1版本
+  * C1TXA104
+* Demo平台要求
+
+  | 示例名称        | 主板       | 子板                 |
+  |-----------------|------------|----------------------|
+  | Codec_Demo      | AIOT_DK1   | C1TXA8(AIOT-CODEC2)  |
+  | Sensor_Lcd_Demo | AIOT_DK1   | C1TXA99              |
+  | Camera_Demo     | AIOT_DK1   | C1TXA99 + OV7670     |
+  | Other demos     | EVK        | —                    |
+
+* 工具链版本
+  - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
+  - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x, TL751x, TL752x, TL753x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
+  - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgba(36, 190, 62, 1)">
+
+### Features
+* **lpd**
+  * (TL323X): 新增lpd下电保护的中断模式。(merge_requests/@3064)
+* **adc**
+  * (TL753X): 增加adc demo和校准逻辑。(merge_requests/@2748)
+* **pm**
+  * (B92/TL321x/TL322x/TL323x/TL521x/TL721x/TL751x/TL753x): 新增PAD滤波唤醒源，当使用timer或者pad滤波唤醒时，会自动开启PAD滤波功能. (merge_requests/@3161)
+  * (TL753X): 新增PAD唤醒防呆机制，不允许配置为10K上拉唤醒. (merge_requests/@3070/@3120)
+* **audio**
+  * (TL753X): Audio DAC选用DRV_CODEC_DAC_NG_ENABLE宏，这种场景下，DAC有最好的SNR性能. (merge_requests/@3073)
+  * (TL753X): Audio DAC默认使能DSS和NG相关寄存器; 在audio_i2s_config_init接口中配置I2S时钟使能. (merge_requests/@3095)
+  * (TL753X): 支持PLL0配置为240M Hz时钟时，可将audio aclk配置为40M Hz.(merge_requests/@3139)
+  * (TL753X): 增加audio_hac_set_out_data_rate接口以及更新了audio_hac_set_in_data_rate接口. (merge_requests/@3167)
+* **rf**
+  * (TL321X): 新增PTA相关接口及demo适配。 (merge_requests/@3086)
+  * (TL322X): 新增rf_set_pri_4M_mode/rf_set_pri_6M_mode接口，用于设置private 4M/6M模式。(merge_requests/@3138)
+* **can**
+  * (TL322X): 优化CAN时序配置接口。 (merge_requests/@3098)
+* **spi**
+  * (TL322X): 新增spi_get_baudrate接口，用于返回硬件实际配置的SPI时钟. (merge_requests/@3145)
+* **flash**
+  * (B91/B92/TL721X/TL751X/TL321X/TL322X/TL323X/TL753X/TL521X)：flash 驱动新增 `flash_erase_handler_t` 类型和 `flash_erase_by_sector` 函数指针，用于在运行期切换扇区擦除实现，该指针默认指向 `flash_erase_sector`。(merge_requests/@3223)
+* **uart**
+  * (B91/B92/TL721X/TL751X/TL321X/TL322X/TL323X/TL752X/TL752X/TL521X)：新增获取硬件实际波特率的接口。(merge_requests/@3140)
+* **i2c**
+  * (B91/B92/TL321X/TL721X/TL322X/TL323X/TL521X/TL751X/TL753X)：新增 `i2c_master_trigger_stop()` 接口，用于立即发起 STOP 时序，应用层无需直接配置 `reg_i2c_sct1` 即可在异常（如收到 NACK）时终止当前传输；I2C demo（V1.0/V1.1）同步改用该接口。(merge_requests/@3212)
+* **link**
+  * (TL321X)：更新link文件和启动文件，支持不同sram size快速适配。(merge_requests/@3165)
+* **flash**
+  * (TL322X) 新增擦除挂起/恢复接口 `flash_erase_suspend()`、`flash_erase_resume()` 和 `flash_is_suspend()`，擦除过程中中断可以读 flash。该功能为可选项，仅在需要对擦除时间做严格限制时才有意义；目前仅支持 GD25LQ16E、GD25LQ80E，使用该功能的项目在更换 flash 型号时必须重新评估。该功能默认关闭，需要使用它的项目通过 `FLASH_ERASE_SUSPEND_ENABLE` 打开。挂起期间只支持读接口：此时发起编程/擦除会一直等到擦除结束，因此会卡住，需要保留的数据先在 RAM 缓冲，恢复擦除后再写入。挂起/恢复握手超时返回 `DRV_API_TIMEOUT` 而非 `DRV_API_FAILURE`：SUCCESS/FAILURE 表示 XIP 可用，TIMEOUT 表示擦除仍在进行且 XIP 保持关闭，必须等到后续重试，期间不可访问 flash。两次挂起之间还需至少间隔 100us。 (merge_requests/@2534)
+  * (TL322X) 所有编程/擦除操作增加了超时保护。超时按状态轮询次数计算，不依赖时钟，时钟初始化前也能用：`FLASH_BUSY_TIMEOUT_LOOPS` 用于操作本身，`FLASH_SUSPEND_TIMEOUT_LOOPS` 用于挂起/恢复握手。(merge_requests/@2534)
+  * (TL322X) 新增弱函数 `flash_timeout_handler()`，用于选择超时后的处置策略。库内默认实现返回 `FLASH_TIMEOUT_RECOVER_WAIT`，即一直等到器件空闲、驱动自身不复位，由看门狗兜底；用户重新实现并返回 `FLASH_TIMEOUT_RECOVER_RESET` 可通过 `drv_timeout_handler()` 复位。超时操作的命令、地址和 MSPI 错误标志保存在 `g_flash_timeout_info` 中。该方式复位的错误码为 `DRV_API_ERROR_TIMEOUT_FLASH`，重启后可通过 `drv_get_error_code()` 读取。 (merge_requests/@2534)
+  * (TL322X) 新增 `flash_get_mspi_error()`，用于读取 XIP 与手动命令冲突留下的 MSPI 错误标志。该接口只读寄存器、不访问 flash，XIP 关闭时（包括异常处理器中）也可安全调用。 (merge_requests/@2534)
+  * (TL322X) 新增 `flash_erase_sector_ex()` 和 `flash_page_program_ex()`，返回 `drv_api_status_e`。原有接口的名称和参数不变。 (merge_requests/@2534)
+  * (TL322X) 新增`flash_write_ac.link`链接脚本、`FLASH_WRITE_AC`（RAM 镜像）和`FLASH_WRITE_AC_Demo`（固件）工程配置，以及`flash_boot.link`中的窗口断言，用于将flash擦写代码从bootloader中剥离的场景。 (merge_requests/@3257)
+* **ctb**
+  * (TL322X): 优化代码，将ctb_init分离成ctb_init、ctb_enable、ctb_irq_enable接口，使用更加灵活。 (merge_requests/@3159)
+* **sd adc**
+  * (TL323X): 新增温度传感器校准，校准值从 flash（优先）或 efuse 读取，并应用到温度换算。(merge_requests/@3102) 
+* **lpd**
+  * (TL753X) 添加lpd flash下电保护功能，提高鲁棒性。(merge_requests/@2904)
+
+### Bug Fixes
+* **rf**
+  * (TL322X/TL321X/TL323X/TL721X/TL751X/TL721X/TL521X)：解决了BLE/Private/Zigbee模式下不同速率切换过程中CRC相关配置会被复位。(merge_requests/@3069)(merge_requests/@3110)(merge_requests/@3130)(merge_requests/@3198)
+    * 详细描述： 当模式初始化完成之后并对CRC长度/初始值/多项式等相关配置进行修改，切换模式再次调用初始化（如BLE模式下rf_set_ble_1M_mode等）会导致已设置的CRC相关配置被复位。
+    * 修复效果： 修改后上层配置的CRC相关参数不会被覆盖。
+    * 更新建议： 必须更新。
+
+  * (TL322X)修复了调用rf_set_rx_modulation_index/rf_set_tx_modulation_index修改MI值后4M/6M通信异常的问题。(merge_requests/@3114)
+    * 详细描述：在4M/6M模式下，通过调用rf_set_rx_modulation_index / rf_set_tx_modulation_index设置MI值为0.32后，会导致通信异常。
+    * 修复效果：修改后在4M/6M模式下，通过调用rf_set_rx_modulation_index / rf_set_tx_modulation_index设置MI值不会导致通信异常。
+    * 更新建议：使用到4M/6M模式并修改MI值的客户必须更新到该版本。
+
+  * (TL521X)修复了BLE S2/S8模式下old path通路异常问题。(merge_requests/@3182)
+    * 详细描述：在BLE S2/S8模式下，使用old path通路会导致通信异常。
+    * 修复效果：修改后在BLE S2/S8模式下，old path通路启用不会导致通信异常。
+    * 更新建议：使用到BLE S2/S8模式并启用old path通路的客户必须更新到该版本。
+
+  * (TL321X/TL323X)修复后续调用 manual tx 可能出现的 PLL 锁频异常的问题。(merge_requests/@3138)
+    * 详细描述：在调用完初始化后直接调用rf_set_txmode();进行发包会出现RF频率异常的问题。
+    * 修复效果：修复后在初始化完成后调用rf_set_txmode();进行发包功能正常。
+    * 更新建议：必须更新。
+
+  * (TL751X)修复了 RF_Demo 编译报错.(merge_requests/@3270)
+    * 详细描述：因为 rf_set_crc_config() 函数未定义，编译 RF_DEMO 时会报错。该函数定义现在已添加在 rf_common.h 中。
+    * 修复效果：修复后 RF_Demo 编译正常。
+    * 更新建议：必须更新。
+
+* **flash**
+  * (TL322X)修复调用suspend接口后flash可能出现读取异常的问题。(merge_requests/@3232)
+    * 详细描述：在flash擦除期间调用flash_erase_suspend()后，flash可能处于非IDLE状态，会导致flash数据读取异常;。
+    * 修复效果：修复后调用flash_erase_suspend接口会等待flash处于IDLE状态再进行返回，保证flash读取正常。
+    * 更新建议：使用flash suspend/resume功能的客户必须更新。
+    
+* **i2c**
+  * (B92/TL321X/TL721X/TL322X/TL323X/TL521X/TL751X/TL753X)：修复 `i2c_get_master_wr_status()` 返回寄存器原始值而非 `i2c_master_wr_e` 枚举的问题。(merge_requests/@3212)
+    * 详细描述：原接口直接返回 `reg_i2c_sct1 & FLD_I2C_LS_ID_R`。当读标志位（0x40）置位时返回值为 0x40，与 `I2C_MASTER_READ`（1）不相等，导致主机 NACK 中断处理中的“读方向”分支永远无法进入，读传输收到 NACK 时的处理逻辑不会被执行。
+    * 修复效果：接口现返回 I2C_MASTER_WRITE/I2C_MASTER_READ，主机 NACK 中断可正确区分读、写方向并作相应处理。
+    * 更新建议：调用 `i2c_get_master_wr_status()` 或依赖主机 NACK 中断处理的客户必须更新。
+  * (TL751X/TL753X)：主机与从机接收 DMA 通道统一为 `i2c_dma_rx_chn` 变量。(merge_requests/@3212)
+    * 详细描述：驱动原先用 `i2c_master_dma_rx_chn` 和 `i2c_slave_dma_rx_chn` 两个变量分别保存主机、从机接收 DMA 通道。TL751X/TL753X 的 `i2c_set_rx_dma_config()` 只给主机变量赋值，从机变量从未初始化，保持默认值 0，导致从机接收 DMA 实际始终使用 DMA channel 0，而不是应用配置的通道。
+    * 修复效果：修改后主从接收统一使用 `i2c_dma_rx_chn`，`i2c_set_rx_dma_config()` 配置的通道对主机和从机同时生效，从机不会再意外占用 DMA channel 0。
+    * 更新建议：在 TL751X/TL753X 上使用从机接收 DMA 的客户必须更新。
+* **audio**
+  * (TL753X)修复使能DAC DSS功能后，对于小信号声音失真问题。(merge_requests/@3167)
+    * 详细描述：在in audio_codec_output_init interface接口中调整DSS的门限值，从56改动70，解决小信号下的声音失真问题。
+    * 修复效果：修复后对于小信号声音正常。
+    * 更新建议：必须更新。
+* **sd adc**
+  * (TL323X): 修复 ADC 相关变量的定义，防止 deep retention 唤醒后相关变量丢失。
+    * 详细描述：efuse.c 中的 ADC 校准标志原先定义为普通全局变量，deep retention 唤醒后会丢失并回退到默认值，导致校准判断错误。
+    * 修复效果：ADC 校准变量现放入保留 RAM（`_attribute_data_retention_sec_`），deep retention 唤醒后仍能保持。
+    * 更新建议：使用 deep retention 睡眠且依赖 ADC 校准的客户必须更新。
+* **flash**
+  * (TL323X): 补上校准地址表中缺失的 256K flash 支持（cap 值、IEEE 地址）。
+    * 详细描述：calibration.h/calibration.c 中的校准地址表未定义 256K flash 条目，导致 256K flash 设备上 cap 值、IEEE 地址无法读取。
+    * 修复效果：现补充了 256K flash 地址并处理了 FLASH_SIZE_256K 分支，256K flash 上校准值可正确读取。
+    * 更新建议：使用 256K flash 的客户必须更新。
+* **sar adc**
+  * (TL321X/TL721X/TL322X/TL751X/TL521X/TL522X/TL523X/TL753X)使能ADC功能并运行结束后关闭ADC，相比未开启ADC的场景，存在约80μA的额外电流消耗。(merge_requests/@3185)
+    * 详细描述：由于 VBATDIV 分压电路独立于 ADC 供电，为防止静态电流损耗，采样后须将其关闭，优化adc_power_off接口后可以将VBATDIV关闭，且下次使用adc时无需重新配置。
+    * 修复效果：修复后，使能ADC功能并运行结束后关闭，相比未开启ADC的场景无多余电流。
+    * 更新建议：必须更新。
+* **audio demo**
+  * (TL753X)：修复AUDIO_Demo V1.4的编译错误。(merge_requests/@3225)
+    * 详细描述：app_anc.c 中引用了未定义的调试变量 AAAAA_DEBUG1；app_codec.c/app_mix.c 在选择PLL0音频时钟源时调用了未声明的 pm_audio_pll_power_down()，导致这些audio demo编译失败。
+    * 修复效果：删除调试代码并补充函数声明，AUDIO_Demo V1.4可正常编译运行。
+    * 更新建议：使用AUDIO_Demo V1.4的客户必须更新。
+
+* **USB0**
+  * (TL753X) 移除USB0初始化时对PA3, PA4的配置。(merge_requests/@3258)
+    * 详细描述：USB0初始化时将PA3、PA4配置为了浮空，TL753X使用USB0时不需要对PA3,PA4做任何配置。
+    * 修复效果：移除USB0初始化时对PA3, PA4的配置。
+    * 更新建议：同时使用PA3/PA4和USB0的客户必须更新。
+    
+* **USB0/USB1**
+  * (TL753X) 更新USB打开供电前的状态检查。(merge_requests/@3088)
+    * 详细描述：USB打开供电时，未检查是否已经打开供电，导致USB0和USB1同时使用时先初始化的usb被复位了。
+    * 修复效果：开启供电前先检查供电是否已开启，已开启则不做操作。
+    * 更新建议：同时使用USB0和USB1的客户必须更新。
+
+* **trng**
+  * (TL323X) 修复当TRNG_MODE选择TRUE_RANDOM_MODE模式后，每次复位后的前32Byte总是一样的。(merge_requests/@3283)
+    * 详细描述：当TRNG_MODE模式选择TRUE_RANDOM_MODE，每次复位后调用接口trng_rand获取随机数，他的数值和前一次复位所产生的随机数数值是一样的。
+    * 修复效果：修复后，每次复位后的前32个byte也是随机的。
+    * 更新建议：使用trng的客户必须更新。
+    
+### Refactoring
+* **pm**
+  * (B91/B92/TL321x/TL322x/TL323x/TL521x/TL721x/TL751x/TL753x)：重命名 sys_reboot 为 tlk_sys_reboot。为了防止 sys_reboot 和客户的函数重名做出的代码调整，不影响上层使用。(merge_requests/@3199)
+* **rf**
+  * (TL321X/TL323X/TL721X): 重构优化了 fast_settle 相关接口；对地址连续的RF寄存器，合并读写操作。 (merge_requests/@3111)
+  * (TL322X/TL321X/TL323X/TL721X/TL751X/TL721X/TL521X)：更新rf_set_tx_wait_time/rf_set_rx_wait_time接口注释；rf_set_ble_chn，rf_set_chn接口增加__attribute__((optimize("-fno-tree-switch-conversion")))属性,rf_set_ble_chn接口增加_attribute_ram_code_sec_noinline_属性。(merge_requests/@3198)
+  * (TL322X): 重构了 RF_FAST_SETTLE_TEST 测试 case 中的 rf_fast_settle_get_val 接口。 (merge_requests/@3256)
+* **audio**
+  * (TL753X): 优化audio初始化接口内部时序。 (merge_requests/@3204、merge_requests/@3264)
+* **exception**
+  * (B91/B92/TL321X/TL721X/TL751X/TL521X/TL522X/TL322X/TL323X/TL752X/TL753X)：将 exception.c/exception_n22.c 从 demo/vendor/common/<chip> 移动到 chip/<chip>/drivers（TL752X 为 chip/tl752x/driver），异常处理代码归属 driver 层。各工程的 Eclipse 链接资源已同步更新到新路径；如自定义编译脚本中引用了旧路径，必须一并更新。将 trap CSR 快照从 except_handler() 移动到 trap_entry() 开头，所有 trap（包括中断）都会记录进入 trap 时的 mtval/mepc/mstatus/mcause/mdcause 值。(merge_requests/@3174)
+* **rf**
+  * (B91/B92/TL321X/TL721X/TL751X/TL521X/TL322X/TL323X/TL752X/TL753X)：对若干函数启用 __always_inline 强制内联，减少调用开销，无 API 与行为变更。(merge_requests/@3198)
+* **lpd**
+  * (TL521X)：为避免少数芯片开启LPD功能后, 最低工作电压超过1.8V, 同时兼顾低压保护flash功能，修改lpd 挡位为1.703V(merge_requests/@3234)
+* **flash**
+  * (B91/B92/TL751X/TL721X/TL321X/TL322X/TL323X/TL752X/TL521X/TL753X)：在flash驱动接口上补充擦写寿命说明。数据区擦写接口（flash_erase_sector/flash_erase_block_32k/flash_erase_block_64k/flash_page_program/flash_quad_page_program以及内部的flash_write函数）注明flash数据区擦写寿命为10万次、读操作不影响寿命，并建议频繁更新数据的应用采用磨损均衡策略；状态寄存器接口（flash_write_status，以及drivers/flash目录下的flash_write_status_mid*/flash_lock_mid*/flash_unlock_mid*系列）注明状态寄存器擦写寿命同为10万次，超限可能导致状态寄存器数据存储错误。同时在flash.h（TL752X为hal_flash.h）文件头部增加文件级寿命说明。(merge_requests/@3248)
+### BREAKING CHANGES
+
+* **can** 
+  * (TL322X/TL521X) canfd_cal_timing_config/can_cal_timing_config:由于采样点给出的是一个范围，删除sampling_rate参数，通过结构体rate_cfg成员进行传参给出。(merge_requests/@3024)
+* **system** 
+  * (TL323X/TL321X/TL721X) 删除接口clock_mspi_clk_config/clock_cclk_hclk_pclk_config/pm_set_power_mode。(merge_requests/@3058)(merge_requests/@3193)
+* **rf** 
+  * (TL322X/TL321X/TL323X/TL721X/TL751X/TL721X/TL521X): 移除了rf_crc_config结构体数组，crc配置现在通过RF_CRC_CONFIG_DEFAULT_PTR(idx)获取默认或自定义。(merge_requests/@3198)
+* **lpc**
+  * (TL322X) 修复lpc_pem_flash_prot_config()的DMA源数据为栈上局部变量的问题，并变更了该函数的用法。(merge_requests/@3214)
+    * 详细描述：lpc_pem_flash_prot_config()的DMA源数据为栈上局部变量，DMA是在LPC/PEM真正触发时才读源地址，此时函数早已返回、栈已被复用，掉电时DMA将不可预测的值写入reg_rst(SC+0x20)，下电保护功能异常。此外，lpc_pem_flash_prot_config()不再内部调用pem_init()，必须先调用一次pem_init()再调用lpc_pem_flash_prot_config()；启用LPC下电保护后不得再调用pem_init()（如为使用其他PEM通道），否则整个PEM模块被复位、下电保护功能失效。
+    * 修复效果：DMA源改为cstartup预留的固定RAM地址0x10（地址和值通过lpc_flash_prot.h的LPC_FLASH_PROT_VALUE_ADDR/LPC_FLASH_PROT_REG_RST_VALUE宏定义，由cstartup_flash.S/cstartup_nvm.S/cstartup_ram.S共用），每次冷启动自动初始化，写入reg_rst的值恒为0x80810880。
+    * 更新建议：使用LPC下电保护功能的客户必须更新到本版本，且必须先调用一次pem_init()再调用lpc_pem_flash_prot_config()；多级boot项目中，boot链上所有固件必须预留相同的RAM地址，使用自定义cstartup拷贝的客户必须同步更新。
+* **sd adc** 
+  * (TL323X) `sd_adc_calculate_temperature()` 新增参数 `type`（`sd_adc_result_type_e`），用于支持 TEMP_VALUE 和 TEMP_VALUE_10X 两种结果类型。调用方必须将 `sd_adc_calculate_temperature(code)` 改为 `sd_adc_calculate_temperature(code, type)`。
+ 
+* **qdec**
+  * (TL322X): 新增第二路 QDEC（QDEC1）支持，通过新增的 `qdec_num_e` 参数选择 QDEC0/QDEC1 模块。(merge_requests/@3275)
+  * 详细描述：新增第二路 QDEC,所以`qdec_set_pin`/`qdec_set_mode`/`qdec_clk_en`/`qdec_get_count_value`/`qdec_reset`/`qdec_set_debouncing` 接口新增 `num`（`qdec_num_e`，QDEC0/QDEC1）参数，用于选择 QDEC 模块。调用方必须修改原有调用，例如将 `qdec_set_mode(mode)` 改为 `qdec_set_mode(num, mode)`。
+   * 更新建议：如果使用第二路qdec必须更新。
+
+### Performance Improvements
+* **ir**
+  * (TL321X/TL721X/TL322X): 优化红外学习距离，提升红外信号接收性能，增强遥控器学习功能的可靠性。(merge_requests/@2577)
+* **sys**
+  * (TL521X/TL323X): 优化rf性能，并在pm.h中增加了peak电流挡位的设置接口. (merge_requests/@3106)(merge_requests/@3143)
+* **rf**
+  * (TL321X): 优化发送能量较低时zigbee和2M模式的rx per(packet error rate)性能。(merge_requests/@3179)
+* **mspi**
+  * (TL753X): 在D25F的启动文件中默认使能XIP timeout功能以节省功耗。(merge_requests/@3296)
 ## V4.1.0
 
 ### Version
@@ -31,6 +467,7 @@
   - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
   - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x, TL751x, TL752x, TL753x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
   - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+  - TL523X: gcc14(xPack GNU RISC-V GCC14.2 (riscv-none-elf)) [Only Telink VS Code Extension]
 
 * IDE
   - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
@@ -199,6 +636,8 @@
 ### Features
 * **lpd**
   * (TL521X) Add LPD Flash power‑down protection feature to improve system robustness.(merge_requests/@2828) 
+* **jtag**
+  * (TL751X) Add jtag configuration interface jtag_sdp_set_pin(), two-wire and four-wire enable interfaces jtag_set_pin_en() and sdp_set_pin_en().(merge_requests/@2577)
 * **rf**
   * (TL521X) Rename the file `emi_internal` to `emi_cert`.(merge_requests/@2897)
 * **sd adc**
@@ -1880,6 +2319,8 @@
   * (TL322x)添加获取芯片ieee地址的接口。(merge_requests/@2327)
 * **rf**
   * (TL322x)添加获取芯片rf频偏校准接口。(merge_requests/@2327)
+* **Jtag**
+  * (TL751X)添加jtag配置接口jtag_sdp_set_pin()，两线和四线使能接口jtag_set_pin_en()和sdp_set_pin_en()。(merge_requests/@2577)
 
 ### Bug Fixes
 

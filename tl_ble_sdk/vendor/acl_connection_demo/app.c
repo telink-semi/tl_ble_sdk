@@ -137,7 +137,7 @@ int app_le_adv_report_event_handle(u8 *p)
          * will scan all the ADV packets it received but not report to host, to find the specified device(mac_adr_type & mac_adr),
          * then send a "CONN_REQ" packet, enter to connection state and send a connection complete event
          * (HCI_SUB_EVT_LE_CONNECTION_COMPLETE) to Host*/
-        u8 status = blc_ll_createConnection(SCAN_INTERVAL_100MS, SCAN_WINDOW_100MS, INITIATE_FP_ADV_SPECIFY, pa->adr_type, pa->mac, OWN_ADDRESS_PUBLIC, CONN_INTERVAL_31P25MS, CONN_INTERVAL_48P75MS, 0, CONN_TIMEOUT_4S, 0, 0xFFFF);
+        u8 status = blc_ll_createConnection(SCAN_INTERVAL_100MS, SCAN_WINDOW_100MS, INITIATE_FP_ADV_SPECIFY, pa->adr_type, pa->mac, app_own_address_type, CONN_INTERVAL_31P25MS, CONN_INTERVAL_48P75MS, 0, CONN_TIMEOUT_4S, 0, 0xFFFF);
 
 
         if (status == BLE_SUCCESS) { //create connection success
@@ -701,7 +701,13 @@ _attribute_no_inline_ void user_init_normal(void)
     tlkapi_debug_init();
     blc_debug_enableStackLog(STK_LOG_NONE);
 #endif
-
+    blc_readFlashSize_autoConfigCustomFlashSector();
+#if (FLASH_4LINE_MODE_ENABLE)
+    /* This function is used to set the use of 4 line mode when reading and writing flash.*/
+    ble_flash_4line_enable();
+#endif
+    /* attention that this function must be called after "blc readFlashSize_autoConfigCustomFlashSector" !!!*/
+    blc_app_loadCustomizedParameters_normal();
 #if (BATT_CHECK_ENABLE)
     /*The SDK must do a quick low battery detect during user initialization instead of waiting
       until the main_loop. The reason for this process is to avoid application errors that the device
@@ -719,23 +725,12 @@ _attribute_no_inline_ void user_init_normal(void)
 
     user_battery_power_check(2000);
 #endif
-
-    blc_readFlashSize_autoConfigCustomFlashSector();
-
-#if (FLASH_4LINE_MODE_ENABLE)
-    /* This function is used to set the use of 4 line mode when reading and writing flash.*/
-    ble_flash_4line_enable();
-#endif
-
-    /* attention that this function must be called after "blc readFlashSize_autoConfigCustomFlashSector" !!!*/
-    blc_app_loadCustomizedParameters_normal();
-
 #if (APP_FLASH_PROTECTION_ENABLE)
     app_flash_protection_operation(FLASH_OP_EVT_APP_INITIALIZATION, 0, 0);
     blc_appRegisterStackFlashOperationCallback(app_flash_protection_operation); //register flash operation callback for stack
 #endif
 
-                                                                                //////////////////////////// basic hardware Initialization  End /////////////////////////////////
+    //////////////////////////// basic hardware Initialization  End /////////////////////////////////
 
     //////////////////////////// BLE stack Initialization  Begin //////////////////////////////////
 
@@ -881,10 +876,10 @@ _attribute_no_inline_ void user_init_normal(void)
     //////////////////////////// User Configuration for BLE application ////////////////////////////
     blc_ll_setAdvData(tbl_advData, sizeof(tbl_advData));
     blc_ll_setScanRspData(tbl_scanRsp, sizeof(tbl_scanRsp));
-    blc_ll_setAdvParam(ADV_INTERVAL_50MS, ADV_INTERVAL_50MS, ADV_TYPE_CONNECTABLE_UNDIRECTED, OWN_ADDRESS_PUBLIC, 0, NULL, BLT_ENABLE_ADV_ALL, ADV_FP_NONE);
+    blc_ll_setAdvParam(ADV_INTERVAL_50MS, ADV_INTERVAL_50MS, ADV_TYPE_CONNECTABLE_UNDIRECTED, app_own_address_type, 0, NULL, BLT_ENABLE_ADV_ALL, ADV_FP_NONE);
     blc_ll_setAdvEnable(BLC_ADV_ENABLE); //ADV enable
 
-    blc_ll_setScanParameter(SCAN_TYPE_PASSIVE, SCAN_INTERVAL_100MS, SCAN_WINDOW_50MS, OWN_ADDRESS_PUBLIC, SCAN_FP_ALLOW_ADV_ANY);
+    blc_ll_setScanParameter(SCAN_TYPE_PASSIVE, SCAN_INTERVAL_100MS, SCAN_WINDOW_50MS, app_own_address_type, SCAN_FP_ALLOW_ADV_ANY);
     blc_ll_setScanEnable(BLC_SCAN_ENABLE, DUP_FILTER_DISABLE);
 
     rf_set_power_level_index(RF_POWER_P3dBm);

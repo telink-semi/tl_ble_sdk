@@ -1064,6 +1064,9 @@ void gpio_set_input(gpio_pin_e pin, unsigned char value);
  *             as front as possible in the program, and then initialize the corresponding GPIO according to the actual using situation.
  * @param[in]  pin  - select the specified GPIO.Only support GPIO_GROUPA ~GPIO_GROUPI,GPIO_GPOUPANA and GPIO_ALL.
  * @return     none.
+ * @note       If the LPC flash-protect feature is enabled(lpc_pem_flash_prot_config()), make sure this
+ *             function does NOT set the pull-down on the LPC input pin(GPIO_GROUPB/GPIO_ALL), because the
+ *             pull-down will pull the pin low and may falsely trigger the LPC.
  */
 void gpio_shutdown(gpio_pin_e pin);
 

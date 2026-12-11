@@ -29,6 +29,19 @@
 #define ACL_CENTRAL_MAX_NUM 4 // ACL central maximum number
 #define ACL_PERIPHR_MAX_NUM 4 // ACL peripheral maximum number
 
+/* TL523X only supports one central link and one peripheral link at most in this SDK
+ * version, so clamp the application level connection numbers to 1 on this chip. */
+#if (MCU_CORE_TYPE == MCU_CORE_TL523X)
+    #if (ACL_CENTRAL_MAX_NUM > 1)
+        #undef  ACL_CENTRAL_MAX_NUM
+        #define ACL_CENTRAL_MAX_NUM 1
+    #endif
+    #if (ACL_PERIPHR_MAX_NUM > 1)
+        #undef  ACL_PERIPHR_MAX_NUM
+        #define ACL_PERIPHR_MAX_NUM 1
+    #endif
+#endif
+
 ///////////////////////// Feature Configuration////////////////////////////////////////////////
 #define ACL_PERIPHR_SMP_ENABLE        1 //1 for smp,  0 no security
 #define ACL_CENTRAL_SMP_ENABLE        1 //1 for smp,  0 no security
@@ -80,6 +93,8 @@
     #define BOARD_SELECT BOARD_323X_EVK_C1T388A20
 #elif (MCU_CORE_TYPE == MCU_CORE_TL521X)
     #define BOARD_SELECT BOARD_521X_EVK_C1T416A20
+#elif (MCU_CORE_TYPE == MCU_CORE_TL523X)
+    #define BOARD_SELECT BOARD_523X_EVK_C1T446A20
 #endif
 
 ///////////////////////// UI Configuration ////////////////////////////////////////////////////

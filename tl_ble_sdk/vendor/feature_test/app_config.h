@@ -61,3 +61,16 @@
     #include "feature_l2cap_coc/app_config.h"
 #else
 #endif
+
+/* TL523X only supports one central link and one peripheral link at most in this SDK
+ * version, so clamp the application level connection numbers to 1 on this chip. */
+#if (MCU_CORE_TYPE == MCU_CORE_TL523X)
+    #if (ACL_CENTRAL_MAX_NUM > 1)
+        #undef  ACL_CENTRAL_MAX_NUM
+        #define ACL_CENTRAL_MAX_NUM 1
+    #endif
+    #if (ACL_PERIPHR_MAX_NUM > 1)
+        #undef  ACL_PERIPHR_MAX_NUM
+        #define ACL_PERIPHR_MAX_NUM 1
+    #endif
+#endif

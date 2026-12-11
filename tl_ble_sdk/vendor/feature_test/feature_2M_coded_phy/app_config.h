@@ -31,6 +31,13 @@
     #define ACL_CENTRAL_MAX_NUM 4 // ACL central maximum number
     #define ACL_PERIPHR_MAX_NUM 4 // ACL peripheral maximum number
 
+    /* TL523X does not support LE Coded PHY, so this test must not request it. */
+    #if defined(MCU_CORE_TL523X)
+        #define APP_CODED_PHY_ENABLE 0
+    #else
+        #define APP_CODED_PHY_ENABLE 1
+    #endif
+
     ///////////////////////// Feature Configuration////////////////////////////////////////////////
     #define ACL_PERIPHR_SMP_ENABLE                         1 //1 for smp,  0 no security
     #define ACL_CENTRAL_SMP_ENABLE                         1 //1 for smp,  0 no security

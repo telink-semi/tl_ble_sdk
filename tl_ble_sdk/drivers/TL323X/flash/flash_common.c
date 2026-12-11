@@ -30,7 +30,8 @@
     | Package Type | Flash Type | uid CMD |   MID    |  Company   |         tRES1                   |            Sector Erase Time         |
     |              |            |         |          |            | (<25us, otherwise see note (1)) |                  (MAX)               |
     +--------------+------------+---------+----------+------------+---------------------------------+--------------------------------------+
-    |   Internal   | P25Q80SU   |   0x4b  | 0x146085 |    PUYA    |           8us                   |                   30ms               |
+    |   Internal   | P25Q40SU   |   0x4b  | 0x136085 |    PUYA    |           8us                   |                   30ms               |
+    |              | P25Q80SU   |   0x4b  | 0x146085 |    PUYA    |           8us                   |                   30ms               |
     |              | TH25Q80U   |   0x4b  | 0x1471cd |     TH     |           8us                   |                   20ms               |
     |              | P25Q16SU   |   0x4b  | 0x156085 |    PUYA    |           8us                   |                   16ms               |
     |              | GD25LQ16E  |   0x4b  | 0x1560c8 |     GD     |           20us                  | 300ms/500ms(85 Celsius/125 Celsius)  |
@@ -45,6 +46,8 @@
       If tRES1 > 150us, this flash model cannot be used, because the chip hardware boot program only waits for 150us.
  **/
 const flash_hal_handler_t flash_list[] = {
+    //512K
+    {0x136085, flash_get_lock_block_mid136085, flash_unlock_mid136085, flash_lock_mid136085, FLASH_LOCK_LOW_256K_MID136085, flash_write_status_mid136085, FLASH_WRITE_STATUS_QE_MID136085, FLASH_QE_ENABLE_MID136085, FLASH_QE_DISABLE_MID136085},
     //1M
     {0x146085, flash_get_lock_block_mid146085, flash_unlock_mid146085, flash_lock_mid146085, FLASH_LOCK_LOW_512K_MID146085, flash_write_status_mid146085, FLASH_WRITE_STATUS_QE_MID146085, FLASH_QE_ENABLE_MID146085, FLASH_QE_DISABLE_MID146085},
     {0x1471cd, flash_get_lock_block_mid1471cd, flash_unlock_mid1471cd, flash_lock_mid1471cd, FLASH_LOCK_LOW_512K_MID1471CD, flash_write_status_mid1471cd, FLASH_WRITE_STATUS_QE_MID1471CD, FLASH_QE_ENABLE_MID1471CD, FLASH_QE_DISABLE_MID1471CD},

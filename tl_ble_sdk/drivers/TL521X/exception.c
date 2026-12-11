@@ -54,12 +54,6 @@ static volatile long exception_mdcause;
 __attribute__((weak)) void except_handler(void)
 {
     /* unhandled trap */
-    exception_mtval   = read_csr(NDS_MTVAL);
-    exception_mepc    = read_csr(NDS_MEPC);
-    exception_mstatus = read_csr(NDS_MSTATUS);
-    exception_mcause  = read_csr(NDS_MCAUSE);
-    exception_mdcause = read_csr(NDS_MDCAUSE);
-
     while (1) {
         __asm__("nop");
     }
@@ -74,5 +68,11 @@ _attribute_ram_code_sec_noinline_ void trap_entry(void) __attribute__((interrupt
 
 __attribute__((weak)) void trap_entry(void)
 {
+    exception_mtval   = read_csr(NDS_MTVAL);
+    exception_mepc    = read_csr(NDS_MEPC);
+    exception_mstatus = read_csr(NDS_MSTATUS);
+    exception_mcause  = read_csr(NDS_MCAUSE);
+    exception_mdcause = read_csr(NDS_MDCAUSE);
+
     except_handler();
 }

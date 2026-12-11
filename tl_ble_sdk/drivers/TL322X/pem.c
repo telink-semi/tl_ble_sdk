@@ -26,6 +26,12 @@
 /**
  * @brief      This function serves to enable pem function.
  * @return     none.
+ * @note       This function resets the whole PEM module by the module reset pulse, so ALL PEM channels'
+ *             configuration(event/task/channel-enable) will be cleared. When the LPC power-down protection
+ *             is used, this function MUST be called once before lpc_pem_flash_prot_config(). After the LPC
+ *             protection is enabled, do NOT call this function again(such as when using other PEM
+ *             channels), otherwise the whole PEM module will be reset and the LPC power-down protection
+ *             will silently fail(the LPC will no longer trigger the DMA).
  */
 void pem_init(void)
 {

@@ -27,6 +27,10 @@
 #include "drivers.h"
 #include "vendor/common/user_config.h"
 
+#ifndef FLASH_P25Q40SU_SUPPORT_EN
+    #define FLASH_P25Q40SU_SUPPORT_EN 0
+#endif
+
 #ifndef FLASH_P25Q80U_SUPPORT_EN
     #define FLASH_P25Q80U_SUPPORT_EN 0
 #endif
@@ -71,8 +75,24 @@
     #define FLASH_GD25LQ80E_SUPPORT_EN 0
 #endif
 
+#ifndef FLASH_TH25D40U_SUPPORT_EN
+    #define FLASH_TH25D40U_SUPPORT_EN 0
+#endif
+
+#ifndef FLASH_TH25Q80U_SUPPORT_EN
+    #define FLASH_TH25Q80U_SUPPORT_EN 0
+#endif
+
 #ifndef FLASH_TH25Q32U_SUPPORT_EN
     #define FLASH_TH25Q32U_SUPPORT_EN 0
+#endif
+
+#ifndef FLASH_TH25Q80U_SUPPORT_EN
+    #define FLASH_TH25Q80U_SUPPORT_EN 0
+#endif
+
+#ifndef FLASH_TH25Q16U_SUPPORT_EN
+    #define FLASH_TH25Q16U_SUPPORT_EN 0
 #endif
 
 
@@ -108,6 +128,28 @@
 #ifndef FLASH_SDP_ATT_MAX_SIZE
     #define FLASH_SDP_ATT_MAX_SIZE (2 * 4096) //8K flash for ATT HANDLE storage
 #endif                                        //if LE Audio used, additional internal backup 8K flash (total 16K)
+
+
+/**************************** 512 K Flash *******************************/
+#ifndef CFG_ADR_MAC_512K_FLASH
+    #define CFG_ADR_MAC_512K_FLASH 0x7F000
+#endif
+
+#ifndef CFG_ADR_CALIBRATION_512K_FLASH
+    #define CFG_ADR_CALIBRATION_512K_FLASH 0x7E000
+#endif
+
+
+/* SMP pairing and key information area */
+#ifndef FLASH_ADR_SMP_PAIRING_512K_FLASH
+    #define FLASH_ADR_SMP_PAIRING_512K_FLASH 0x74000 //74000 & 75000 & 76000 & 77000
+#endif
+
+
+/* for ACL Central simple SDP: bonding ACL Peripheral GATT service critical information area */
+#ifndef FLASH_SDP_ATT_ADDRESS_512K_FLASH
+    #define FLASH_SDP_ATT_ADDRESS_512K_FLASH 0x72000 //72000 & 73000
+#endif
 
 
 /**************************** 1 M Flash *******************************/

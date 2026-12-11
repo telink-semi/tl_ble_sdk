@@ -159,7 +159,7 @@ void feature_2m_phy_test_mainloop(void)
         if (conn_dev_list[char_num].conn_state) {
             connHandle = conn_dev_list[char_num].conn_handle;
             ////phy switch
-            if ((phy_update_current[0x0f & connHandle] & 0x03) == 0) {
+            if ((phy_update_current[0x0f & connHandle] & 0x03) == 0 && APP_CODED_PHY_ENABLE) {
                 blc_ll_setPhy(connHandle, PHY_TRX_PREFER, PHY_PREFER_CODED, PHY_PREFER_CODED, CODED_PHY_PREFER_S8);
             } else if ((phy_update_current[0x0f & connHandle] & 0x03) == 1) {
                 blc_ll_setPhy(connHandle, PHY_TRX_PREFER, PHY_PREFER_2M, PHY_PREFER_2M, CODED_PHY_PREFER_NONE);

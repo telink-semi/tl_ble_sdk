@@ -26,6 +26,7 @@
 #include "lib/include/analog.h"
 #include "pem.h"
 #include "lib/include/pm/pm.h"
+#include "lpc_flash_prot.h"
 
 /**
  * define input IO.
@@ -173,7 +174,26 @@ void lpc_set_input_ref(lpc_mode_e mode, lpc_reference_e ref);
  *               -# One of PB[1:7] must be reserved for this feature.
  *               -# One of PEM must be reserved for this feature.
  *               -# One of DMA0-7 must be reserved for this feature.
- *               -# Before enabling this feature, activate the 32k watchdog or timer watchdog to prevent the LPC from triggering due to power supply voltage fluctuations. 
+ *               -# The LPC comparator is dedicated to this feature. While this feature is enabled, do not
+ *                  call lpc_gpio_vol_detect_init(), lpc_set_input_chn(), lpc_set_input_ref(),
+ *                  lpc_set_scaling_coeff() or lpc_power_down() for other purposes, otherwise the power-down
+ *                  threshold will be changed and the protection will not work.
+ *               -# Once the PBx pin is used by this feature, it can no longer be used for any other function
+ *                  (GPIO or peripheral), and it must stay configured as output-high. If gpio_shutdown(GPIO_ALL)
+ *                  (or the GPIO_GROUPB group) or gpio_init(1) is called after this function, make sure they
+ *                  do NOT set the pull-down on this pin, because the pull-down will pull it low and may
+ *                  falsely trigger the LPC.
+ *               -# This function does not initialize the PEM module. pem_init() MUST be called once before
+ *                  this function. After this function is called, do NOT call pem_init() again(such as when
+ *                  using other PEM channels), otherwise the whole PEM module will be reset and the
+ *                  power-down protection will silently fail.
+ *               -# The DMA source data is stored at the fixed RAM address(LPC_FLASH_PROT_VALUE_ADDR,
+ *                  reserved by the ".word" in cstartup_flash.S/cstartup_nvm.S/cstartup_ram.S and the
+ *                  multi-bin SDK cstartup_flash_multi_bin_sdk.S), so all firmwares in the multi-boot chain
+ *                  must reserve the same address.
+ *               -# It is recommended to call this function as early as possible, so that the flash is
+ *                  protected as soon as possible.
+ *               -# Before enabling this feature, activate the 32k watchdog or timer watchdog to prevent the LPC from triggering due to power supply voltage fluctuations.
  *                  This prevents the MCU from stalling and the chip from being unable to reset for an extended period.
  */
 void lpc_pem_flash_prot_config(lpc_input_channel_e lpc_chn, pem_chn_e pem_chn, dma_chn_e dma_chn);

@@ -328,6 +328,8 @@
         #define BOARD_SELECT BOARD_323X_EVK_C1T388A20
     #elif (MCU_CORE_TYPE == MCU_CORE_TL521X)
         #define BOARD_SELECT BOARD_521X_EVK_C1T416A20
+    #elif (MCU_CORE_TYPE == MCU_CORE_TL523X)
+        #define BOARD_SELECT BOARD_523X_EVK_C1T446A20
     #else
         #error "SDK do not support this MCU!"
     #endif
@@ -383,6 +385,8 @@
     #include "boards/TL721X_ML7218D1.h"
 #elif (BOARD_SELECT == BOARD_721X_AIOT_DK1_ML7218A)
     #include "boards/TL721X_ML7218A.h"
+#elif (BOARD_SELECT == BOARD_523X_EVK_C1T446A20)
+     #include <boards/TL523X_C1T446A20.h>
 #elif (BOARD_SELECT == BOARD_323X_EVK_C1T388A20)
     #include "boards/TL323X_C1T388A20.h"
 #endif

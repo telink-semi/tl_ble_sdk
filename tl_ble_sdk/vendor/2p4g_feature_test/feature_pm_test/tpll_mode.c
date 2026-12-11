@@ -130,7 +130,7 @@ rf_pkt_flt_t TPLL_PktFlt = {
  *         You also can configure the start location of pid and no ack bit if you need.
  *         only generic mode need to configure this!!!
 */
-TPLL_GenericHeader_t g_TPLL_GenericHeader = {
+TPLL_GenericHeader_t TPLL_GenericHeader = {
     .h0_size         = 5,
     .h1_size         = 4,
     .length_size     = 15,

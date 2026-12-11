@@ -84,7 +84,8 @@ typedef unsigned long ulong;
 
 // There is no way to directly recognise whether a typedef is defined
 // http://stackoverflow.com/questions/3517174/how-to-check-if-a-datatype-is-defined-with-typedef
-#if defined(__GNUC__) && !defined(BLC_ZEPHYR_BLE_INTEGRATION)
+#if defined(__GNUC__) && !defined(BLC_ZEPHYR_BLE_INTEGRATION) \
+    && (!defined(__SIZEOF_WCHAR_T__) || __SIZEOF_WCHAR_T__ == 2)
     typedef u16 wchar_t;
 #endif
 

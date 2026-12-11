@@ -103,7 +103,21 @@ void blc_readFlashSize_autoConfigCustomFlashSector(void)
 
     if (0) {
     }
-#if (FLASH_P25Q80U_SUPPORT_EN || FLASH_P25Q80SU_SUPPORT_EN || FLASH_GD25LE80E_SUPPORT_EN || FLASH_GD25LQ80E_SUPPORT_EN) //1M
+
+#if (FLASH_P25Q40SU_SUPPORT_EN || FLASH_TH25D40U_SUPPORT_EN) //512K
+    else if (blc_flash_capacity == FLASH_SIZE_512K) {
+        flash_sector_mac_address = CFG_ADR_MAC_512K_FLASH;
+        flash_sector_calibration = CFG_ADR_CALIBRATION_512K_FLASH;
+        flash_sector_smp_storage = FLASH_ADR_SMP_PAIRING_512K_FLASH;
+
+    #if (ACL_CENTRAL_SIMPLE_SDP_ENABLE)
+        flash_sector_simple_sdp_att = FLASH_SDP_ATT_ADDRESS_512K_FLASH;
+    #endif
+
+        tlkapi_printf(APP_FLASH_INIT_LOG_EN, "[FLASH][INI] 512K Flash, MAC on %x\r\n", flash_sector_mac_address);
+    }
+#endif
+#if (FLASH_P25Q80U_SUPPORT_EN || FLASH_P25Q80SU_SUPPORT_EN || FLASH_GD25LE80E_SUPPORT_EN || FLASH_GD25LQ80E_SUPPORT_EN || FLASH_TH25Q80U_SUPPORT_EN) //1M
     else if (blc_flash_capacity == FLASH_SIZE_1M) {
         flash_sector_mac_address = CFG_ADR_MAC_1M_FLASH;
         flash_sector_calibration = CFG_ADR_CALIBRATION_1M_FLASH;
@@ -116,7 +130,7 @@ void blc_readFlashSize_autoConfigCustomFlashSector(void)
         tlkapi_printf(APP_FLASH_INIT_LOG_EN, "[FLASH][INI] 1M Flash, MAC on %x\r\n", flash_sector_mac_address);
     }
 #endif
-#if (FLASH_P25Q16SU_SUPPORT_EN || FLASH_GD25LQ16E_SUPPORT_EN || FLASH_GD25LE16E_SUPPORT_EN) //2M
+#if (FLASH_P25Q16SU_SUPPORT_EN || FLASH_GD25LQ16E_SUPPORT_EN || FLASH_GD25LE16E_SUPPORT_EN || FLASH_TH25Q16U_SUPPORT_EN) //2M
     else if (blc_flash_capacity == FLASH_SIZE_2M) {
         flash_sector_mac_address = CFG_ADR_MAC_2M_FLASH;
         flash_sector_calibration = CFG_ADR_CALIBRATION_2M_FLASH;
@@ -168,8 +182,9 @@ void blc_readFlashSize_autoConfigCustomFlashSector(void)
 }
 
 #if (MCU_CORE_TYPE == MCU_CORE_B91) || (MCU_CORE_TYPE == MCU_CORE_B92) || \
-    (MCU_CORE_TYPE == MCU_CORE_TL721X) || (MCU_CORE_TYPE == MCU_CORE_TL321X)|| (MCU_CORE_TYPE == CHIP_TYPE_TL322X) || \
-    (MCU_CORE_TYPE == CHIP_TYPE_TL323X)
+    (MCU_CORE_TYPE == MCU_CORE_TL721X) || (MCU_CORE_TYPE == MCU_CORE_TL321X) || \
+    (MCU_CORE_TYPE == CHIP_TYPE_TL322X) || (MCU_CORE_TYPE == CHIP_TYPE_TL323X) || \
+    (MCU_CORE_TYPE == MCU_CORE_TL521X)
 /**
  * @brief      This function serves to update rf frequency offset.
  * @param[in]  velfrom - the calibration value from flash or otp.
@@ -308,6 +323,84 @@ unsigned char user_calib_adc_vref(user_calib_from_e velfrom, unsigned int addr)
 }
 #endif // MCU_CORE_TYPE == MCU_CORE_B91
 
+#if (MCU_CORE_TYPE == MCU_CORE_TL521X)
+
+extern drv_api_status_e efuse_calib_sd_adc_vref(unsigned char calib_single_gpio_flag, unsigned char calib_vbat_flag, unsigned char calib_diff_gpio_flag);
+
+/**
+ * @brief      This function serves to set the calibration value of the the adc vref with valid range.
+ * @param[in]  gain       - the gain value (valid range: [8000, 12000]).
+ * @param[in]  offset     - the offset value (valid range: [-1000, 1000]).
+ * @param[in]  calib_func - the calibration function to be called if values are valid.
+ * @return     0 - calibration value set successfully, -1 - calibration value is invalid.
+ */
+int user_set_sd_adc_calib_value(unsigned short gain, signed short offset, void (*calib_func)(unsigned short, signed short))
+{
+    /**
+     * The legal range of gain for both gpio and vbat in efuse is [8000,12000],
+     * and the legal range of offset for both gpio and vbat is [-1000,1000].
+     */
+    if ((gain >= 8000) && (gain <= 12000) && (offset >= -1000) && (offset <= 1000)) {
+        (*calib_func)(gain, offset);
+        return 0;
+    }
+    return -1;
+}
+
+
+/**
+ * @brief      This function serves to calibrate the sd adc vref from flash or efuse.
+ *             If flash address is 0, calibrate all groups from efuse directly.
+ *             Otherwise, read calibration values from flash first; for any group
+ *             whose flash values are invalid, fall back to efuse values.
+ * @param[in]  flash_addr - flash address of calibration values, or 0 to use efuse only.
+ * @return     none.
+ */
+void user_calib_adc_vref(unsigned int flash_addr)
+{
+    /* 3 groups to calibrate: single-gpio / vbat / diff-gpio. */
+    unsigned char need_efuse_single_gpio = 0;
+    unsigned char need_efuse_vbat        = 0;
+    unsigned char need_efuse_diff_gpio   = 0;
+
+    if (flash_addr == 0) {
+        /* No valid flash address: calibrate all 3 groups from efuse. */
+        efuse_calib_sd_adc_vref(1, 1, 1);
+        return;
+    }
+
+    /*
+     * Flash layout (12 bytes = 3 groups x 4 bytes), each group stores:
+     *   [gain: unsigned short][offset: signed short]
+     *   [0..3]  single-gpio group
+     *   [4..7]  vbat group
+     *   [8..11] diff-gpio group
+     */
+    unsigned char flash_calib[12] = {0};
+    flash_read_page(flash_addr, sizeof(flash_calib), flash_calib);
+
+    /*
+     * Apply each group's flash value only when it is within the legal range
+     * (user_set_sd_adc_calib_value returns 0). Otherwise mark that group so
+     * it can be recovered from efuse later.
+     */
+    if (user_set_sd_adc_calib_value(*(unsigned short *)(flash_calib + 0), *(signed short *)(flash_calib + 2), sd_adc_set_single_gpio_calib_vref) != 0) {
+        need_efuse_single_gpio = 1;
+    }
+    if (user_set_sd_adc_calib_value(*(unsigned short *)(flash_calib + 4), *(signed short *)(flash_calib + 6), sd_adc_set_vbat_calib_vref) != 0) {
+        need_efuse_vbat = 1;
+    }
+    if (user_set_sd_adc_calib_value(*(unsigned short *)(flash_calib + 8), *(signed short *)(flash_calib + 10), sd_adc_set_diff_gpio_calib_vref) != 0) {
+        need_efuse_diff_gpio = 1;
+    }
+
+    /* Only fall back to efuse for the groups whose flash values were invalid. */
+    if (need_efuse_single_gpio || need_efuse_vbat || need_efuse_diff_gpio) {
+        efuse_calib_sd_adc_vref(need_efuse_single_gpio, need_efuse_vbat, need_efuse_diff_gpio);
+    }
+}
+#endif
+
 /**
  * @brief       load customized parameters (from Flash/EFUSE) when MCU power on or wake_up from deepSleep mode
  * @param[in]   none
@@ -334,19 +427,29 @@ void blc_app_loadCustomizedParameters_normal(void)
     /******get sd_adc calibration value from EFUSE********/
     extern drv_api_status_e efuse_calib_sd_adc_vref(void);
     efuse_calib_sd_adc_vref();
+
+    pm_efuse_calib_ret_ldo_voltage();
+
 #endif
 
 #if (MCU_CORE_TYPE == MCU_CORE_TL323X)
     /******get sd_adc calibration value from EFUSE********/
     extern drv_api_status_e efuse_calib_sd_adc_vref(void);
     efuse_calib_sd_adc_vref();
+
+    pm_efuse_calib_vdd1v8_voltage();
+#endif
+
+#if (MCU_CORE_TYPE == MCU_CORE_TL521X)
+    user_calib_adc_vref((flash_sector_calibration + CALIB_OFFSET_ADC_VREF));
 #endif
 
     // Check if flash sector for calibration is valid
     if (flash_sector_calibration) {
-#if ((MCU_CORE_TYPE == MCU_CORE_B91) || (MCU_CORE_TYPE == MCU_CORE_B92) || \
-    (MCU_CORE_TYPE == MCU_CORE_TL721X) || (MCU_CORE_TYPE == MCU_CORE_TL321X) || MCU_CORE_TYPE == MCU_CORE_TL322X) || \
-    (MCU_CORE_TYPE == MCU_CORE_TL323X)
+#if (MCU_CORE_TYPE == MCU_CORE_B91) || (MCU_CORE_TYPE == MCU_CORE_B92) || \
+    (MCU_CORE_TYPE == MCU_CORE_TL721X) || (MCU_CORE_TYPE == MCU_CORE_TL321X) || \
+    (MCU_CORE_TYPE == CHIP_TYPE_TL322X) || (MCU_CORE_TYPE == CHIP_TYPE_TL323X) || \
+    (MCU_CORE_TYPE == MCU_CORE_TL521X)
         // Load RF frequency offset calibration
         user_calib_freq_offset(USER_CALIB_FROM_FLASH, (flash_sector_calibration + CALIB_OFFSET_CAP_INFO));
 #endif
@@ -396,7 +499,112 @@ _attribute_no_inline_ void blc_initMacAddress(int flash_addr, u8 *mac_public, u8
     if (flash_sector_mac_address == 0) {
         return;
     }
+#ifdef ENHANCED_RANDOM_STATIC_ADDRESS_SUPPORT_EN
+    u8  mac_read[9] = {0};
 
+#if MCU_RUN_IN_NVM
+    read_storage_to_ram(flash_addr, 9, mac_read);
+#else
+    flash_read_page(flash_addr, 9, mac_read);
+#endif
+
+    u8 value_rand[6];
+    generateRandomNum(6, value_rand);
+
+#if MCU_RUN_IN_NVM
+    u8 ff_six_byte[6] = {0};
+#else
+    u8 ff_six_byte[6] = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
+#endif
+    if (memcmp(mac_read, ff_six_byte, 6)) { //read MAC address on flash success
+        memcpy(mac_public, mac_read, 6);    //copy public address from flash
+    } else {                                    //no MAC address on flash
+
+#if (BUILT_IN_MAC_ON_DEVICE)
+        if (get_device_mac_address(mac_read, 6)) //read device MAC address
+        {
+            memcpy(mac_public, mac_read, 6);    //copy public address from device
+        } else
+#endif
+        {
+            mac_public[0] = value_rand[0];
+            mac_public[1] = value_rand[1];
+            mac_public[2] = value_rand[2];
+
+            /* company id */
+            mac_public[3] = U32_BYTE0(PDA_COMPANY_ID);
+            mac_public[4] = U32_BYTE1(PDA_COMPANY_ID);
+            mac_public[5] = U32_BYTE2(PDA_COMPANY_ID);
+
+#if MCU_RUN_IN_FLASH
+            if(flash_prot_op_cb){
+                flash_prot_op_cb(FLASH_OP_EVT_APP_WRITE_MAC_ADDR_BEGIN, flash_addr, flash_addr + 6);
+            }
+#endif
+
+#if MCU_RUN_IN_NVM
+            write_storage_from_ram(flash_addr, 6, (unsigned int*)mac_public); //store public address on flash for future use
+#else
+            flash_write_page(flash_addr, 6, mac_public); //store public address on flash for future use
+#endif
+
+#if MCU_RUN_IN_FLASH
+            if(flash_prot_op_cb){
+                flash_prot_op_cb(FLASH_OP_EVT_APP_WRITE_MAC_ADDR_END, flash_addr, flash_addr + 6);
+            }
+#endif
+        }
+    }
+
+
+    mac_random_static[0] = mac_public[0];
+    mac_random_static[1] = mac_public[1];
+    mac_random_static[2] = mac_public[2];
+
+    int write_rand_3B_flag = 0;
+    if (memcmp(mac_read + 6, ff_six_byte, 3)) {
+        memcpy( (u8 *)(mac_random_static + 3), (u8 *)(mac_read + 6), 3);
+    } else {
+        mac_random_static[3] = value_rand[3];
+        mac_random_static[4] = value_rand[4];
+        mac_random_static[5] = value_rand[5];
+        write_rand_3B_flag = 1;
+    }
+
+    /*!
+     * Some chips support a 3-byte random part, others only a 2-byte one.
+     * For the chips supporting 3 bytes, the two MSBs of the last byte are
+     * forced to "11" (static random address requirement) via 0xC0;
+     * for the others, the last byte is fixed to 0xC0.
+     */
+#ifdef ENHANCED_RANDOM_STATIC_ADDRESS_SUPPORT_EN
+    mac_random_static[5] |= 0xC0; //for random static
+#else
+    mac_random_static[5] = 0xC0; //for random static
+#endif
+
+    if (write_rand_3B_flag) {
+
+#if MCU_RUN_IN_FLASH
+        if(flash_prot_op_cb){
+            flash_prot_op_cb(FLASH_OP_EVT_APP_WRITE_MAC_ADDR_BEGIN, flash_addr + 6, flash_addr + 8);
+        }
+#endif
+
+#if MCU_RUN_IN_NVM
+        write_storage_from_ram(flash_addr + 6, 3, (unsigned int*)(mac_random_static + 3)); //store random address on flash for future use
+#else
+        flash_write_page(flash_addr + 6, 3, (u8 *)(mac_random_static + 3)); //store random address on flash for future use
+#endif
+        
+#if MCU_RUN_IN_FLASH
+        if(flash_prot_op_cb){
+            flash_prot_op_cb(FLASH_OP_EVT_APP_WRITE_MAC_ADDR_END, flash_addr + 6, flash_addr + 8);
+        }
+#endif
+    }
+    #else
+    
     int rand_mac_byte3_4_read_OK = 0;
 
     u8  mac_read[8];
@@ -493,4 +701,6 @@ _attribute_no_inline_ void blc_initMacAddress(int flash_addr, u8 *mac_public, u8
         }
 #endif
     }
+
+    #endif
 }

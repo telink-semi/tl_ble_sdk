@@ -1518,6 +1518,14 @@ static _attribute_no_inline_ void gpio_analog_resistance_init(void)
 
 }
 
+/**
+ * @brief      This function servers to initiate all gpio registers, and optionally the analog pull resistor of all gpio.
+ * @param[in]  anaRes_init_en - whether to initialize the analog pull resistor of all gpio(1: initialize, 0: not).
+ * @return     none.
+ * @note       If the LPC flash-protect feature is enabled(lpc_pem_flash_prot_config()), make sure this
+ *             function(when anaRes_init_en is 1) does NOT set the pull-down on the LPC input pin
+ *             (GPIO_GROUPB), because the pull-down will pull the pin low and may falsely trigger the LPC.
+ */
 _attribute_ram_code_sec_ static inline void gpio_init(int anaRes_init_en)
 {
     //PA group

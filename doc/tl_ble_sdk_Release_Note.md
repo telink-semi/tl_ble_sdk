@@ -1,3 +1,255 @@
+## V4.0.4.8_Patch_0003(PR) 
+
+### Bug Fixes
+
+- **BLE General Functions**
+    * **LL**
+        * Fixed an issue where the link could occasionally disconnect after a connection parameter update when the interval is larger than 180 ms.
+          * Detailed description: After a connection parameter update, some parameter combinations may cause a timing issue and lead to a link timeout.
+          * Fixing effect: Connection parameter updates complete normally and the link stays stable.
+          * Update suggestion: Customers using a connection interval larger than 180 ms MUST update.
+        * Fixed an ACL central scheduling issue.
+          * Detailed description: When ACL central is used, the link could occasionally disconnect with a low probability.
+          * Fixing effect: ACL central runs stably.
+          * Update suggestion: Customers using the central role MUST update.
+        * Fixed an issue where extended advertising packets could fail to be sent with a low probability.
+          * Detailed description: With some parameter settings, a timing conflict may cause extended advertising packets to fail.
+          * Fixing effect: Extended advertising packets are sent normally.
+          * Update suggestion: Customers using extended advertising are advised to update.
+    * **PM**
+        * (TL321X) Fixed an issue where the link could occasionally disconnect after long-time running with deep retention enabled.
+          * Detailed description: After TL321X enters deep retention, an internal clock deviation may cause the link to time out during long-time running.
+          * Fixing effect: The link stays stable for a long time.
+          * Update suggestion: All customers MUST update.
+
+### BREAKING CHANGES
+
+- **BLE General Functions**
+    * Added support for the TL322X A2 chip.
+    * Added support for the TL523X A0 chip; its driver is synced with tl_platform_sdk V4.2.0.
+
+### Features
+
+- **APP**
+    * For TL322X, added 2.4G support.
+    * Added a device own address type setting `app_own_address_type`. See `acl_central_demo`, `acl_connection_demo` and `acl_peripheral_demo` for how to use it.
+- **Drivers**
+    * (TL323X) Added three Flash models: GD25LE80E, GD25LE16E and TH25Q32U.
+
+### Performance Improvements
+
+- **BLE General Functions**
+    * `blc_initMacAddress`: Improved static random address generation. All chips can support it and enable it as needed; TL521X and TL523X enable it by default.
+      * Detailed description: After the improvement, static random addresses are more random, which further reduces the chance of address conflicts between devices.
+      * Effect: Better address randomness and lower chance of address conflicts.
+      * Usage: It is strongly recommended to enable this feature.
+- **BLE General Functions**
+    * Improved a rare case where the peripheral interval task larger than 80 ms was not executed.
+- **APP function**
+    * `ble_controller` reference demo: Increased `HCI_TX_FIFO_NUM`/`HCI_RX_FIFO_NUM` from 8 to 16 to resolve HCI packet loss.
+      * Detailed description: With high data throughput, the HCI FIFO may easily become full and cause the loss of HCI packets.
+      * Effect: Loss of HCI packets decreases significantly ; RAM usage increases by about 4.06 KB.
+      * Update suggestion: Customers using the `ble_controller` reference demo MUST update.
+
+### CodeSize
+
+* TLSR921X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 107.68                     | 55.73                        | 0.34                 |
+| acl_connection_demo                 | 130.47                     | 67.23                        | 0.54                 |
+| acl_peripheral_demo                 | 114.10                     | 57.24                        | 0.47                 |
+
+* TLSR922X/TLSR952X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 107.43                     | 56.06                        | 0.38                 |
+| acl_connection_demo                 | 130.24                     | 67.59                        | 0.62                 |
+| acl_peripheral_demo                 | 115.02                     | 57.86                        | 0.59                 |
+| eslp_ap_demo                        | 284.27                     | 118.45                       | 29.54                |
+
+* TL721X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 114.30                     | 61.87                        | 0.41                 |
+| acl_connection_demo                 | 136.89                     | 73.15                        | 0.66                 |
+| acl_peripheral_demo                 | 121.52                     | 63.42                        | 0.64                 |
+| eslp_ap_demo                        | 294.47                     | 123.04                       | 21.58                |
+
+* TL321X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 116.07                     | 59.84                        | 0.39                 |
+| acl_connection_demo                 | 139.04                     | 71.38                        | 0.64                 |
+| acl_peripheral_demo                 | 123.63                     | 61.64                        | 0.61                 |
+| eslp_esl_demo                       | 198.11                     | 68.52                        | 2.66                 |
+
+* TL322X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 120.16                     | 64.95                        | 0.42                 |
+| acl_connection_demo                 | 143.72                     | 76.73                        | 0.68                 |
+| acl_peripheral_demo                 | 128.19                     | 66.75                        | 0.68                 |
+
+* TL323X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 118.60                     | 62.66                        | 0.39                 |
+| acl_connection_demo                 | 142.32                     | 74.95                        | 0.65                 |
+| acl_peripheral_demo                 | 126.79                     | 65.22                        | 0.65                 |
+| eslp_esl_demo                       | 200.77                     | 71.60                        | 2.67                 |
+
+* TL521X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 118.57                     | 63.12                        | 0.39                 |
+| acl_connection_demo                 | 142.54                     | 75.64                        | 0.64                 |
+| acl_peripheral_demo                 | 126.29                     | 65.41                        | 0.65                 |
+| ble_remote                          | 126.96                     | 64.02                        | 2.14                 |
+
+* TL523X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 105.10                     | 41.50                        | 0.27                 |
+| acl_connection_demo                 | 127.96                     | 52.25                        | 0.27                 |
+| acl_peripheral_demo                 | 112.63                     | 43.50                        | 0.23                 |
+
+**Note:** The above IRAM usage includes the FIFO buffer required for the debug logging functionality. Disabling the `TLKAPI_DEBUG_ENABLE` macro can save approximately 4.76 KB of IRAM.
+
+
+### Bug Fixes
+
+- **BLE General Functions**
+    * **LL**
+        * 修复连接参数更新后，interval 大于 180 ms 时偶发连接超时断连的问题。
+          * 详细描述：连接参数更新后，部分参数组合下会出现时序异常，导致连接超时。
+          * 修复效果：连接参数更新可正常完成，连接保持稳定。
+          * 更新建议：存在 connect interval 大于 180 ms 场景时，必须更新。
+        * 修复ACL central 调度异常的问题。
+          * 详细描述：存在ACL central时，低概率出现断连问题。
+          * 修复效果：ACL central运行稳定。
+          * 更新建议：存在central角色时，必须更新。
+        * 修复扩展广播场景下低概率无法发送广播包的问题。
+          * 详细描述：扩展广播在部分参数配置下出现时序冲突，导致广播包发送失败。
+          * 修复效果：扩展广播包可正常发送。
+          * 更新建议：使用扩展广播功能，建议更新。
+    * **PM**
+        * (TL321X) 修复开启 deep retention 模式后，长时间运行偶发断连的问题。
+          * 详细描述：TL321X 进入 deep retention 后，内部时钟存在偏差，长时间运行会导致连接超时断开。
+          * 修复效果：长时间连接稳定。
+          * 更新建议：必须更新。
+
+
+### BREAKING CHANGES
+
+- **BLE General Functions**
+    * 新增对 TL322X A2 芯片的支持。
+    * 新增对 TL523X A0 芯片支持，该芯片driver同步 tl_platform_sdk V4.2.0。
+
+### Features
+
+- **APP**
+    * 对于 TL322X，新增 2.4G 功能支持。
+    * 新增设备自身地址类型配置项 `app_own_address_type`，参考 `acl_central_demo`、`acl_connection_demo`、`acl_peripheral_demo` 修改。
+- **Drivers**
+    * (TL323X) 新增 GD25LE80E、GD25LE16E、TH25Q32U三款Flash。
+
+### Performance Improvements
+- **BLE General Functions**
+    * `blc_initMacAddress` 优化生成静态随机地址功能，所有芯片均可支持并按需启用，TL521X和TL523X默认开启。
+      * 详细描述：优化后，静态随机地址更随机，进一步降低设备的地址冲突概率。
+      * 使用效果：地址随机性提升，地址冲突概率更低。
+      * 使用说明：强烈建议启用该功能。
+- **BLE General Functions**
+    * 优化 peripheral interval 大于 80 ms 时 偶发任务未执行的情况。
+- **APP function**
+    * `ble_controller` 将 `HCI_TX_FIFO_NUM`/`HCI_RX_FIFO_NUM` 由 8 提升到 16，解决 HCI 丢包问题。
+      * 详细描述：在大数据吞吐场景下，HCI FIFO 容易写满，导致 HCI 丢包。
+      * 优化效果：HCI 丢包问题明显减少，RAM 占用增加约 4.06 KB。
+      * 更新建议：使用 `ble_controller` 的客户必须更新。
+
+
+### CodeSize
+
+* TLSR921X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 107.68                     | 55.73                        | 0.34                 |
+| acl_connection_demo                 | 130.47                     | 67.23                        | 0.54                 |
+| acl_peripheral_demo                 | 114.10                     | 57.24                        | 0.47                 |
+
+* TLSR922X/TLSR952X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 107.43                     | 56.06                        | 0.38                 |
+| acl_connection_demo                 | 130.24                     | 67.59                        | 0.62                 |
+| acl_peripheral_demo                 | 115.02                     | 57.86                        | 0.59                 |
+| eslp_ap_demo                        | 284.27                     | 118.45                       | 29.54                |
+
+* TL721X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 114.30                     | 61.87                        | 0.41                 |
+| acl_connection_demo                 | 136.89                     | 73.15                        | 0.66                 |
+| acl_peripheral_demo                 | 121.52                     | 63.42                        | 0.64                 |
+| eslp_ap_demo                        | 294.47                     | 123.04                       | 21.58                |
+
+* TL321X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 116.07                     | 59.84                        | 0.39                 |
+| acl_connection_demo                 | 139.04                     | 71.38                        | 0.64                 |
+| acl_peripheral_demo                 | 123.63                     | 61.64                        | 0.61                 |
+| eslp_esl_demo                       | 198.11                     | 68.52                        | 2.66                 |
+
+* TL322X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 120.16                     | 64.95                        | 0.42                 |
+| acl_connection_demo                 | 143.72                     | 76.73                        | 0.68                 |
+| acl_peripheral_demo                 | 128.19                     | 66.75                        | 0.68                 |
+
+* TL323X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 118.60                     | 62.66                        | 0.39                 |
+| acl_connection_demo                 | 142.32                     | 74.95                        | 0.65                 |
+| acl_peripheral_demo                 | 126.79                     | 65.22                        | 0.65                 |
+| eslp_esl_demo                       | 200.77                     | 71.60                        | 2.67                 |
+
+* TL521X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 118.57                     | 63.12                        | 0.39                 |
+| acl_connection_demo                 | 142.54                     | 75.64                        | 0.64                 |
+| acl_peripheral_demo                 | 126.29                     | 65.41                        | 0.65                 |
+| ble_remote                          | 126.96                     | 64.02                        | 2.14                 |
+
+* TL523X
+
+| reference design                    | Flash bin size (kBytes)    | IRAM size (kBytes)           | DRAM size (kBytes)   |
+| :-------------                      | :-----------------------:  | :--------------------------: | :------------------: |
+| acl_central_demo                    | 105.10                     | 41.50                        | 0.27                 |
+| acl_connection_demo                 | 127.96                     | 52.25                        | 0.27                 |
+| acl_peripheral_demo                 | 112.63                     | 43.50                        | 0.23                 |
+
+**Note:** 上述 IRAM 统计包含了打印功能所需的 FIFO，关闭宏 TLKAPI_DEBUG_ENABLE，可以节省约 4.76 KB 的 IRAM。
+
 
 ## V4.0.4.8_Patch_0002(PR)
 

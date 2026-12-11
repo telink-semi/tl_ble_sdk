@@ -29,6 +29,12 @@
 #include "stack/pm/pm_sys.h"
 #endif
 
+#ifdef NEW_CHIP_DEFAULT_USE_RANDOM_STATIC
+_attribute_ble_data_retention_  int app_own_address_type = OWN_ADDRESS_RANDOM;
+#else
+_attribute_ble_data_retention_  int app_own_address_type = OWN_ADDRESS_PUBLIC;
+#endif
+
 #if PM_DEEPSLEEP_RETENTION_ENABLE
 /**
  * @brief       this function is used to set deepsleep retention SRAM size for all application project.
@@ -44,6 +50,11 @@ void blc_app_setDeepsleepRetentionSramSize(void)
         ".option norelax\n"
     );
     #endif
+
+#if (MCU_CORE_TYPE == MCU_CORE_TL523X)
+    extern u32 _retention_size_;
+    u32 deepret_size = (u32)&_retention_size_;
+#else
     extern u32 _RETENTION_RESET_VMA_START;
     u32        deepret_start = (u32)&_RETENTION_RESET_VMA_START;
 
@@ -51,6 +62,8 @@ void blc_app_setDeepsleepRetentionSramSize(void)
     u32        deepret_end = (u32)&_RAMCODE_VMA_END;
 
     u32 deepret_size = deepret_end - deepret_start;
+#endif
+
     #if  ((MCU_CORE_TYPE == MCU_CORE_TL721X) || (MCU_CORE_TYPE == MCU_CORE_TL321X)  || (MCU_CORE_TYPE == MCU_CORE_TL323X))
     __asm__ volatile (
         ".option pop\n"
@@ -65,6 +78,12 @@ void blc_app_setDeepsleepRetentionSramSize(void)
     }
         #endif
     #endif //#if (MCU_CORE_TYPE == MCU_CORE_TL322X)
+#if (MCU_CORE_TYPE == MCU_CORE_TL523X)
+    if (deepret_size <= 0x4000) {
+        blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW16K);
+        tlkapi_printf(APP_LOG_COMMON_EN, "[APP][COMMON] deep retention size 16K\r\n");
+    } else
+#endif
     if (deepret_size <= 0x8000) {
         blc_pm_setDeepsleepRetentionType(DEEPSLEEP_MODE_RET_SRAM_LOW32K);
         tlkapi_printf(APP_LOG_COMMON_EN, "[APP][COMMON] deep retention size 32K\r\n");

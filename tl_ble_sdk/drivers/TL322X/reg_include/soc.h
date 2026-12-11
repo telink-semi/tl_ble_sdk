@@ -228,6 +228,7 @@ enum
     FLD_RST2_MCU_REST_ENABLE = BIT(4),
     FLD_RST2_LM              = BIT(5),
     FLD_RST2_TRNG            = BIT(6),
+    FLD_RST2_RRAM_IP         = BIT(7),
 };
 
 #define reg_rst3 REG_ADDR8(SC_BASE_ADDR + 0x23)

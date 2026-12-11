@@ -52,5 +52,7 @@ void blc_app_setDeepsleepRetentionSramSize(void);
  */
 int blc_app_isIrkValid(u8 *pIrk);
 
+extern int app_own_address_type;
+
 
 #endif /* VENDOR_COMMON_APP_COMMON_H_ */

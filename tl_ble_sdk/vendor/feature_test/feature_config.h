@@ -64,7 +64,7 @@
 
 #define TEST_FEATURE_SCI             202
 
-#define FEATURE_TEST_MODE            TEST_FEATURE_BACKUP
+#define FEATURE_TEST_MODE            TEST_2M_CODED_PHY_CONNECTION
 
 
 #endif /* FEATURE_CONFIG_H_ */

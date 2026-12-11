@@ -67,12 +67,30 @@ void flash_protection_init(void)
 
     /* According to the flash mid, execute the corresponding lock flash API. */
     switch (blc_flash_mid) {
+    #if (FLASH_P25Q40SU_SUPPORT_EN)
+    case MID136085:
+        flash_lock_mid            = flash_lock_mid136085;
+        flash_unlock_mid          = flash_unlock_mid136085;
+        flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid136085;
+        flash_unlock_status       = FLASH_LOCK_NONE_MID136085;
+        break;
+    #endif
+
     #if (FLASH_P25Q80SU_SUPPORT_EN || FLASH_P25Q80U_SUPPORT_EN)
     case MID146085:
         flash_lock_mid            = flash_lock_mid146085;
         flash_unlock_mid          = flash_unlock_mid146085;
         flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid146085;
         flash_unlock_status       = FLASH_LOCK_NONE_MID146085;
+        break;
+    #endif
+
+    #if (FLASH_TH25Q80U_SUPPORT_EN)
+    case MID1471CD:
+        flash_lock_mid            = flash_lock_mid1471cd;
+        flash_unlock_mid          = flash_unlock_mid1471cd;
+        flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid1471cd;
+        flash_unlock_status       = FLASH_LOCK_NONE_MID1471CD;
         break;
     #endif
 
@@ -94,12 +112,21 @@ void flash_protection_init(void)
         break;
     #endif
 
-    #if (FLASH_GD25LE16E_SUPPORT_EN)
+    #if (FLASH_GD25LE16E_SUPPORT_EN || FLASH_GD25LQ16E_SUPPORT_EN)
     case MID1560C8:
         flash_lock_mid            = flash_lock_mid1560c8;
         flash_unlock_mid          = flash_unlock_mid1560c8;
         flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid1560c8;
         flash_unlock_status       = FLASH_LOCK_NONE_MID1560C8;
+        break;
+    #endif
+
+    #if (FLASH_TH25Q16U_SUPPORT_EN)
+    case MID1571CD:
+        flash_lock_mid            = flash_lock_mid1571cd;
+        flash_unlock_mid          = flash_unlock_mid1571cd;
+        flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid1571cd;
+        flash_unlock_status       = FLASH_LOCK_NONE_MID1571CD;
         break;
     #endif
 
@@ -130,12 +157,13 @@ void flash_protection_init(void)
         break;
     #endif
 
-    #if (FLASH_GD25LQ16E_SUPPORT_EN)
-    case MID1560C8:
-        flash_lock_mid            = flash_lock_mid1560c8;
-        flash_unlock_mid          = flash_unlock_mid1560c8;
-        flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid1560c8;
-        flash_unlock_status       = FLASH_LOCK_NONE_MID1560C8;
+
+    #if (FLASH_TH25D40U_SUPPORT_EN)
+    case MID1371CD:
+        flash_lock_mid            = flash_lock_mid1371cd;
+        flash_unlock_mid          = flash_unlock_mid1371cd;
+        flash_get_lock_status_mid = (flash_get_lock_status_t)(size_t)flash_get_lock_block_mid1371cd;
+        flash_unlock_status       = FLASH_LOCK_NONE_MID1371CD;
         break;
     #endif
 
@@ -168,6 +196,30 @@ u16 flash_change_app_lock_block_to_flash_lock_block(flash_app_lock_e app_lock_bl
     u32 flash_lock_block_size = 0;
 
     switch (blc_flash_mid) {
+    #if (FLASH_P25Q40SU_SUPPORT_EN) //512K capacity
+    case MID136085:
+        if (app_lock_block == FLASH_LOCK_FW_LOW_256K) {
+            flash_lock_block_size = FLASH_LOCK_LOW_256K_MID136085;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 256K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_FW_LOW_512K) {
+            /* attention 1: use can change this value according to application
+             * attention 2: can not lock stack SMP data storage area
+             * attention 3: firmware size under protection is not 512K, user should calculate
+             * demo code: choose 448K, leave at 64K for system data(SMP storage data & calibration data & MAC address) and user data,
+             *            now firmware size under protection is 448K - 256K = 192K
+             * if this demo can not meet your requirement, you should change !!!*/
+            flash_lock_block_size = FLASH_LOCK_LOW_448K_MID136085;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 448K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_ALL_AREA) {
+            flash_lock_block_size = FLASH_LOCK_ALL_512K_MID136085;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock all area!\n");
+        } else {
+            blc_flashProt.init_err = 1;
+        }
+
+        break;
+    #endif
+
     #if (FLASH_P25Q80U_SUPPORT_EN || FLASH_P25Q80SU_SUPPORT_EN) //1M capacity
     case MID146085:
         if (app_lock_block == FLASH_LOCK_FW_LOW_256K) {
@@ -186,6 +238,32 @@ u16 flash_change_app_lock_block_to_flash_lock_block(flash_app_lock_e app_lock_bl
             tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 960K block!\n");
         } else if (app_lock_block == FLASH_LOCK_ALL_AREA) {
             flash_lock_block_size = FLASH_LOCK_ALL_1M_MID146085;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock all area!\n");
+        } else {
+            blc_flashProt.init_err = 1;
+        }
+
+        break;
+    #endif
+
+    #if (FLASH_TH25Q80U_SUPPORT_EN) //1M capacity
+    case MID1471CD:
+        if (app_lock_block == FLASH_LOCK_FW_LOW_256K) {
+            flash_lock_block_size = FLASH_LOCK_LOW_256K_MID1471CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 256K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_FW_LOW_512K) {
+            flash_lock_block_size = FLASH_LOCK_LOW_512K_MID1471CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 512K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_FW_LOW_1M) {
+            /* attention 1: use can change this value according to application
+                     * attention 2: can not lock stack SMP data storage area
+                     * attention 3: firmware size under protection is not 1M, user should calculate
+                     * demo code: choose 960K, leave at 64K for system data(SMP storage data & calibration data & MAC address) and user data,
+                     * if this demo can not meet your requirement, you should change !!!*/
+            flash_lock_block_size = FLASH_LOCK_LOW_960K_MID1471CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 960K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_ALL_AREA) {
+            flash_lock_block_size = FLASH_LOCK_ALL_1M_MID1471CD;
             tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock all area!\n");
         } else {
             blc_flashProt.init_err = 1;
@@ -241,7 +319,7 @@ u16 flash_change_app_lock_block_to_flash_lock_block(flash_app_lock_e app_lock_bl
         break;
     #endif
 
-    #if (FLASH_GD25LE16E_SUPPORT_EN) //2M capacity
+    #if (FLASH_GD25LE16E_SUPPORT_EN || FLASH_GD25LQ16E_SUPPORT_EN) //2M capacity
     case MID1560C8:
         if (app_lock_block == FLASH_LOCK_FW_LOW_256K) {
             flash_lock_block_size = FLASH_LOCK_LOW_256K_MID1560C8;
@@ -254,6 +332,27 @@ u16 flash_change_app_lock_block_to_flash_lock_block(flash_app_lock_e app_lock_bl
             tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 1M block!\n");
         } else if (app_lock_block == FLASH_LOCK_ALL_AREA) {
             flash_lock_block_size = FLASH_LOCK_ALL_2M_MID1560C8;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock all area!\n");
+        } else {
+            blc_flashProt.init_err = 1;
+        }
+
+        break;
+    #endif
+
+    #if (FLASH_TH25Q16U_SUPPORT_EN) //2M capacity
+    case MID1571CD:
+        if (app_lock_block == FLASH_LOCK_FW_LOW_256K) {
+            flash_lock_block_size = FLASH_LOCK_LOW_256K_MID1571CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 256K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_FW_LOW_512K) {
+            flash_lock_block_size = FLASH_LOCK_LOW_512K_MID1571CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 512K block!\n");
+        } else if (app_lock_block == FLASH_LOCK_FW_LOW_1M) {
+            flash_lock_block_size = FLASH_LOCK_LOW_1M_MID1571CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 1M block!\n");
+        } else if (app_lock_block == FLASH_LOCK_ALL_AREA) {
+            flash_lock_block_size = FLASH_LOCK_ALL_2M_MID1571CD;
             tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock all area!\n");
         } else {
             blc_flashProt.init_err = 1;
@@ -327,19 +426,23 @@ u16 flash_change_app_lock_block_to_flash_lock_block(flash_app_lock_e app_lock_bl
         break;
     #endif
 
-    #if (FLASH_GD25LQ16E_SUPPORT_EN) //2M capacity
-    case MID1560C8:
+
+    #if (FLASH_TH25D40U_SUPPORT_EN) //512K capacity
+    case MID1371CD:
         if (app_lock_block == FLASH_LOCK_FW_LOW_256K) {
-            flash_lock_block_size = FLASH_LOCK_LOW_256K_MID1560C8;
+            flash_lock_block_size = FLASH_LOCK_LOW_256K_MID1371CD;
             tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 256K block!\n");
         } else if (app_lock_block == FLASH_LOCK_FW_LOW_512K) {
-            flash_lock_block_size = FLASH_LOCK_LOW_512K_MID1560C8;
-            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 512K block!\n");
-        } else if (app_lock_block == FLASH_LOCK_FW_LOW_1M) {
-            flash_lock_block_size = FLASH_LOCK_LOW_1M_MID1560C8;
-            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 1M block!\n");
+            /* attention 1: use can change this value according to application
+             * attention 2: can not lock stack SMP data storage area
+             * attention 3: firmware size under protection is not 512K, user should calculate
+             * demo code: choose 448K, leave at 64K for system data(SMP storage data & calibration data & MAC address) and user data,
+             *            now firmware size under protection is 448K - 256K = 192K
+             * if this demo can not meet your requirement, you should change !!!*/
+            flash_lock_block_size = FLASH_LOCK_LOW_448K_MID1371CD;
+            tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock low 448K block!\n");
         } else if (app_lock_block == FLASH_LOCK_ALL_AREA) {
-            flash_lock_block_size = FLASH_LOCK_ALL_2M_MID1560C8;
+            flash_lock_block_size = FLASH_LOCK_ALL_512K_MID1371CD;
             tlkapi_printf(APP_FLASH_PROT_LOG_EN, "[FLASH][PROT] flash lock all area!\n");
         } else {
             blc_flashProt.init_err = 1;

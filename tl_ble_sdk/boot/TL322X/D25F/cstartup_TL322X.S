@@ -23,6 +23,7 @@
  *******************************************************************************************************/
  #include "user_config.h"
 #ifdef MCU_STARTUP_FLASH
+#include "lpc_flash_prot.h"
 /**
  * @brief   Set "DP_THROUGH_SWIRE_DIS" as "1" to disable the "dp_through_swire" function. Set "DP_THROUGH_SWIRE_DIS" as "0" to enable the "dp_through_swire" function.
  *          Risk description:
@@ -60,8 +61,11 @@
 #define SRAM_384K      0 //256K SRAM, all-Retention
 #define SRAM_256K      1 //384K SRAM, all-Retention
 
-#define SRAM_SIZE  SRAM_384K
-
+#if defined(__PROJECT_SNIF_SUB_NODE__) || defined(__PROJECT_SNIF_FOB_NODE__)
+    #define SRAM_SIZE  SRAM_256K
+#else
+    #define SRAM_SIZE  SRAM_384K
+#endif
 
 #if (SRAM_SIZE == SRAM_256K)
     #ifdef MCU_CORE_D25F_ENABLE
@@ -70,12 +74,12 @@
         .equ __N22_IRAM_SIZE,    4 //128KB
         .equ __N22_DRAM_SIZE,    1 //32KB
     #else
-        #if (__PROJECT_SNIF_SUB_NODE__ == 1)
+        #if defined(__PROJECT_SNIF_SUB_NODE__) && (__PROJECT_SNIF_SUB_NODE__ == 1)
             .equ __D25F_IRAM_SIZE,   6 //192KB
             .equ __D25F_DRAM_SIZE,   2 //64KB
             .equ __N22_IRAM_SIZE,    0
             .equ __N22_DRAM_SIZE,    0
-        #elif (__PROJECT_SNIF_FOB_NODE__ == 1)
+        #elif defined(__PROJECT_SNIF_FOB_NODE__) && (__PROJECT_SNIF_FOB_NODE__ == 1)
             .equ __D25F_IRAM_SIZE,   4 //128KB
             .equ __D25F_DRAM_SIZE,   4 //128KB
             .equ __N22_IRAM_SIZE,    0
@@ -103,6 +107,11 @@
         .equ __D25F_DRAM_SIZE,   2 //64KB
         .equ __N22_IRAM_SIZE,    5 //160KB
         .equ __N22_DRAM_SIZE,    2 //64KB
+    #elif defined(__PROJECT_SNIF_MAIN_NODE__) || defined(__CHANNEL_SOUNDING_EN__)
+        .equ __D25F_IRAM_SIZE,   7 //224KB
+        .equ __D25F_DRAM_SIZE,   5 //160KB
+        .equ __N22_IRAM_SIZE,    0
+        .equ __N22_DRAM_SIZE,    0
     #elif !defined(TLK_ONLY_BLE_HOST)
         .equ __D25F_IRAM_SIZE,   7 //128KB
         .equ __D25F_DRAM_SIZE,   5 //96KBd
@@ -372,6 +381,14 @@ _END:
 _IRESET_ENTRY:
     /* Decide whether this is an NMI or cold reset */
     j       _ISTART
+    /* Reserve 4 bytes at the fixed RAM address LPC_FLASH_PROT_VALUE_ADDR(defined in lpc_flash_prot.h) for
+     * the LPC flash-protect feature: the DMA triggered by LPC/PEM reads this fixed address at the time of
+     * the trigger and writes the value(LPC_FLASH_PROT_REG_RST_VALUE) to reg_rst(SC+0x20) to hold MSPI/MCU
+     * during power-down(see lpc.c lpc_pem_flash_prot_config()). This section is copied from nvm to RAM
+     * (VMA 0x0) at every cold boot, so the value is always initialized. The reserved 4 bytes are dedicated
+     * to the Driver and MUST NOT be reused by other SDKs. */
+    .org LPC_FLASH_PROT_VALUE_ADDR
+    .word LPC_FLASH_PROT_REG_RST_VALUE
 
     /* BLE SDK use: change from 0x22 to 0x24 */
     .org 0x24

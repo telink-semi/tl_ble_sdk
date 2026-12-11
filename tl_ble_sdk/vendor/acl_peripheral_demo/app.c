@@ -692,7 +692,7 @@ _attribute_no_inline_ void user_init_normal(void)
 
     blc_ll_setAdvData(tbl_advData, sizeof(tbl_advData));
     blc_ll_setScanRspData(tbl_scanRsp, sizeof(tbl_scanRsp));
-    blc_ll_setAdvParam(ADV_INTERVAL_200MS, ADV_INTERVAL_200MS, ADV_TYPE_CONNECTABLE_UNDIRECTED, OWN_ADDRESS_PUBLIC, 0, NULL, BLT_ENABLE_ADV_ALL, ADV_FP_NONE);
+    blc_ll_setAdvParam(ADV_INTERVAL_200MS, ADV_INTERVAL_200MS, ADV_TYPE_CONNECTABLE_UNDIRECTED, app_own_address_type, 0, NULL, BLT_ENABLE_ADV_ALL, ADV_FP_NONE);
     blc_ll_setAdvEnable(BLC_ADV_ENABLE); //ADV enable
     //blc_ll_setMaxAdvDelay_for_AdvEvent(MAX_DELAY_0MS);
 
@@ -725,6 +725,8 @@ _attribute_no_inline_ void user_init_normal(void)
     blc_pm_setDeepsleepRetentionEarlyWakeupTiming(600);
     #elif (MCU_CORE_TYPE == MCU_CORE_TL521X)
         blc_pm_setDeepsleepRetentionEarlyWakeupTiming(600);
+    #elif (MCU_CORE_TYPE == MCU_CORE_TL523X)
+        blc_pm_setDeepsleepRetentionEarlyWakeupTiming(600);
     #endif/* MCU_CORE_TYPE */
     #else
     blc_pm_setDeepsleepRetentionEnable(PM_DeepRetn_Disable);
@@ -744,7 +746,14 @@ _attribute_no_inline_ void user_init_normal(void)
         /* user can enable OTA flow log in BLE stack */
         //blc_debug_addStackLog(STK_LOG_OTA_FLOW);
     #endif
-
+    // check current firmware size against the max size allowed by OTA
+    extern u32 BIN_SIZE;    // linker symbol: firmware size in bytes
+    u32 bin_size = (u32)&BIN_SIZE;
+    extern unsigned int  ota_firmware_max_size ;
+    if (bin_size > ota_firmware_max_size) {
+        u32 overflow = bin_size - ota_firmware_max_size;
+        tlkapi_printf(APP_LOG_EN, "[APP][INI] Ota Server size ERROR: bin=%u, max=%u, overflow=%u\n",bin_size, ota_firmware_max_size, overflow);
+    }
     blc_ota_initOtaServer_module();
     blc_ota_setOtaProcessTimeout(30);
 #endif
