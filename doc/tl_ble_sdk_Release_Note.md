@@ -1,5 +1,44 @@
 ## V4.0.4.8_Patch_0003(PR) 
 
+
+* SDK Version: tl_ble_sdk V4.0.4.8_Patch_0003
+* Chip Version: 
+    - TLSR921X(B91):           A2
+    - TLSR922X/TLSR952X(B92):  A3/A4
+    - TL721X:                  A2/A3
+    - TL321X:                  A1/A2/A3/A4
+    - TL322X:                  A1/A2
+    - TL323X:                  A0/A1
+    - TL521X:                  A0
+    - TL523X:                  A0
+* Hardware EVK Version:
+    - TLSR921X:                C1T213A20_V1.3
+    - TLSR952X:                C1T266A20_V1.3
+    - TL721X:                  C1T315A20_V1.2/AIOT_DK1:ML7218D1/ML7218A
+    - TL321X:                  C1T331A20_V1.0/C1T335A20_V1.3/C1T335A78_V1.0
+    - TL322X:                  C1T371A20_V1.2
+    - TL323X:                  C1T388A20_V1.1
+    - TL521X:                  C1T416A20_V1.0
+    - TL523X:                  C1T446A20
+* Platform Version: 
+    - TLSR921X:                tl_platform_sdk V4.1.0
+    - TLSR922X/TLSR952X:       tl_platform_sdk V4.1.0
+    - TL721X:                  tl_platform_sdk V4.1.0
+    - TL321X:                  tl_platform_sdk V4.1.0
+    - TL322X:                  tl_platform_sdk V4.1.0
+    - TL323X:                  tl_platform_sdk V4.1.0
+    - TL521X:                  tl_platform_sdk V4.1.0
+    - TL523X:                  tl_platform_sdk V4.2.0
+* Toolchain Version
+  - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
+  - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
+  - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+  - TL523X: gcc14(xPack GNU RISC-V GCC14.2 (riscv-none-elf)) [Only Telink VS Code Extension]
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+
 ### Bug Fixes
 
 - **BLE General Functions**
@@ -25,26 +64,25 @@
 ### BREAKING CHANGES
 
 - **BLE General Functions**
-    * Added support for the TL322X A2 chip.
-    * Added support for the TL523X A0 chip; its driver is synced with tl_platform_sdk V4.2.0.
+    * `blc_initMacAddress`: Improved static random address generation. All chips can support it and enable it as needed; TL521X and TL523X enable it by default.
+      * Detailed description: After the improvement, static random addresses are more random, which further reduces the chance of address conflicts between devices.
+      * Effect: Better address randomness and lower chance of address conflicts.
+      * Usage: It is strongly recommended to enable this feature.
 
 ### Features
 
 - **APP**
     * For TL322X, added 2.4G support.
     * Added a device own address type setting `app_own_address_type`. See `acl_central_demo`, `acl_connection_demo` and `acl_peripheral_demo` for how to use it.
-- **Drivers**
-    * (TL323X) Added three Flash models: GD25LE80E, GD25LE16E and TH25Q32U.
 
+- **BLE General Functions**
+    * Added support for the TL322X A2 chip.
+    * Added support for the TL523X A0 chip; its driver is synced with tl_platform_sdk V4.2.0.
+     
 ### Performance Improvements
 
 - **BLE General Functions**
-    * `blc_initMacAddress`: Improved static random address generation. All chips can support it and enable it as needed; TL521X and TL523X enable it by default.
-      * Detailed description: After the improvement, static random addresses are more random, which further reduces the chance of address conflicts between devices.
-      * Effect: Better address randomness and lower chance of address conflicts.
-      * Usage: It is strongly recommended to enable this feature.
-- **BLE General Functions**
-    * Improved a rare case where the peripheral interval task larger than 80 ms was not executed.
+    * Fix occasional peripheral wakeup failure for packet Tx/Rx in connection events when connection interval exceeds 80 ms.
 - **APP function**
     * `ble_controller` reference demo: Increased `HCI_TX_FIFO_NUM`/`HCI_RX_FIFO_NUM` from 8 to 16 to resolve HCI packet loss.
       * Detailed description: With high data throughput, the HCI FIFO may easily become full and cause the loss of HCI packets.
@@ -125,6 +163,44 @@
 **Note:** The above IRAM usage includes the FIFO buffer required for the debug logging functionality. Disabling the `TLKAPI_DEBUG_ENABLE` macro can save approximately 4.76 KB of IRAM.
 
 
+* SDK Version: tl_ble_sdk V4.0.4.8_Patch_0003
+* Chip Version: 
+    - TLSR921X(B91):           A2
+    - TLSR922X/TLSR952X(B92):  A3/A4
+    - TL721X:                  A2/A3
+    - TL321X:                  A1/A2/A3/A4
+    - TL322X:                  A1/A2
+    - TL323X:                  A0/A1
+    - TL521X:                  A0
+    - TL523X:                  A0
+* Hardware EVK Version:
+    - TLSR921X:                C1T213A20_V1.3
+    - TLSR952X:                C1T266A20_V1.3
+    - TL721X:                  C1T315A20_V1.2/AIOT_DK1:ML7218D1/ML7218A
+    - TL321X:                  C1T331A20_V1.0/C1T335A20_V1.3/C1T335A78_V1.0
+    - TL322X:                  C1T371A20_V1.2
+    - TL323X:                  C1T388A20_V1.1
+    - TL521X:                  C1T416A20_V1.0
+    - TL523X:                  C1T446A20
+* Platform Version: 
+    - TLSR921X:                tl_platform_sdk V4.1.0
+    - TLSR922X/TLSR952X:       tl_platform_sdk V4.1.0
+    - TL721X:                  tl_platform_sdk V4.1.0
+    - TL321X:                  tl_platform_sdk V4.1.0
+    - TL322X:                  tl_platform_sdk V4.1.0
+    - TL323X:                  tl_platform_sdk V4.1.0
+    - TL521X:                  tl_platform_sdk V4.1.0
+    - TL523X:                  tl_platform_sdk V4.2.0
+* Toolchain Version
+  - TLSR921x/TLSR951x(B91): gcc7(TL32 ELF MCULIB V5F GCC7.4 (riscv32-elf-gcc))
+  - TLSR922x/TLSR952x(B92), TL322x, TL323x, TL521x, TL721x: gcc12(TL32 ELF MCULIB V5F GCC12.2 (riscv32-elf-gcc))
+  - TL321x: gcc12(TL32 ELF MCULIB V5  GCC12.2 (riscv32-elf-gcc))
+  - TL523X: gcc14(xPack GNU RISC-V GCC14.2 (riscv-none-elf)) [Only Telink VS Code Extension]
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+
 ### Bug Fixes
 
 - **BLE General Functions**
@@ -151,25 +227,23 @@
 ### BREAKING CHANGES
 
 - **BLE General Functions**
-    * 新增对 TL322X A2 芯片的支持。
-    * 新增对 TL523X A0 芯片支持，该芯片driver同步 tl_platform_sdk V4.2.0。
-
+    * `blc_initMacAddress` 优化生成静态随机地址功能，所有芯片均可支持并按需启用，TL521X和TL523X默认开启。
+      * 详细描述：优化后，静态随机地址更随机，进一步降低设备的地址冲突概率。
+      * 使用效果：地址随机性提升，地址冲突概率更低。
+      * 使用说明：强烈建议启用该功能。
 ### Features
 
 - **APP**
     * 对于 TL322X，新增 2.4G 功能支持。
     * 新增设备自身地址类型配置项 `app_own_address_type`，参考 `acl_central_demo`、`acl_connection_demo`、`acl_peripheral_demo` 修改。
-- **Drivers**
-    * (TL323X) 新增 GD25LE80E、GD25LE16E、TH25Q32U三款Flash。
+- **BLE General Functions**
+    * 新增对 TL322X A2 芯片的支持。
+    * 新增对 TL523X A0 芯片支持，该芯片driver同步 tl_platform_sdk V4.2.0。
 
 ### Performance Improvements
+
 - **BLE General Functions**
-    * `blc_initMacAddress` 优化生成静态随机地址功能，所有芯片均可支持并按需启用，TL521X和TL523X默认开启。
-      * 详细描述：优化后，静态随机地址更随机，进一步降低设备的地址冲突概率。
-      * 使用效果：地址随机性提升，地址冲突概率更低。
-      * 使用说明：强烈建议启用该功能。
-- **BLE General Functions**
-    * 优化 peripheral interval 大于 80 ms 时 偶发任务未执行的情况。
+    * 优化 peripheral interval 大于 80 ms 时 偶发某次connection event未唤醒收发包的问题。
 - **APP function**
     * `ble_controller` 将 `HCI_TX_FIFO_NUM`/`HCI_RX_FIFO_NUM` 由 8 提升到 16，解决 HCI 丢包问题。
       * 详细描述：在大数据吞吐场景下，HCI FIFO 容易写满，导致 HCI 丢包。
